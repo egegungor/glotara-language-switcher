@@ -137,12 +137,12 @@ export function useEditorColorPalettes() {
 		const customPalette = [ ...customOrigins, ...extraLegacy ];
 
 		const essentials = [
-			{ name: __( 'Transparent', 'langblock' ), color: 'transparent' },
-			{ name: __( 'White', 'langblock' ), color: '#FFFFFF' },
-			{ name: __( 'Light Gray', 'langblock' ), color: '#E5E7EB' },
-			{ name: __( 'Medium Gray', 'langblock' ), color: '#9CA3AF' },
-			{ name: __( 'Dark Gray', 'langblock' ), color: '#374151' },
-			{ name: __( 'Near Black', 'langblock' ), color: '#111827' },
+			{ name: __( 'Transparent', 'glotara-language-switcher' ), color: 'transparent' },
+			{ name: __( 'White', 'glotara-language-switcher' ), color: '#FFFFFF' },
+			{ name: __( 'Light Gray', 'glotara-language-switcher' ), color: '#E5E7EB' },
+			{ name: __( 'Medium Gray', 'glotara-language-switcher' ), color: '#9CA3AF' },
+			{ name: __( 'Dark Gray', 'glotara-language-switcher' ), color: '#374151' },
+			{ name: __( 'Near Black', 'glotara-language-switcher' ), color: '#111827' },
 		];
 
 		const seenDefaults = new Set(
@@ -160,18 +160,18 @@ export function useEditorColorPalettes() {
 		const groups = [];
 		if ( themePalette.length > 0 ) {
 			groups.push( {
-				name: __( 'Theme', 'langblock' ),
+				name: __( 'Theme', 'glotara-language-switcher' ),
 				colors: themePalette,
 			} );
 		}
 		if ( customPalette.length > 0 ) {
 			groups.push( {
-				name: __( 'Custom', 'langblock' ),
+				name: __( 'Custom', 'glotara-language-switcher' ),
 				colors: customPalette,
 			} );
 		}
 		groups.push( {
-			name: __( 'Default', 'langblock' ),
+			name: __( 'Default', 'glotara-language-switcher' ),
 			colors: mergedDefaults,
 		} );
 
@@ -198,7 +198,7 @@ export function useEditorFontFamilies() {
 			{
 				label: __(
 					'Inherit from Header / Theme',
-					'langblock'
+					'glotara-language-switcher'
 				),
 				value: '',
 			},
@@ -230,9 +230,9 @@ export function useEditorFontFamilies() {
 		if ( Array.isArray( rawFonts ) ) {
 			pushList( rawFonts );
 		} else {
-			pushList( rawFonts.theme, __( 'Theme', 'langblock' ) );
-			pushList( rawFonts.custom, __( 'Font Library', 'langblock' ) );
-			pushList( rawFonts.default, __( 'System', 'langblock' ) );
+			pushList( rawFonts.theme, __( 'Theme', 'glotara-language-switcher' ) );
+			pushList( rawFonts.custom, __( 'Font Library', 'glotara-language-switcher' ) );
+			pushList( rawFonts.default, __( 'System', 'glotara-language-switcher' ) );
 		}
 
 		return options;
@@ -247,14 +247,14 @@ export function buildWidthVars( attributes, min = 10 ) {
 
 	if ( mode === 'auto' ) {
 		return {
-			widthClass: 'lb-width-auto',
+			widthClass: 'glt-width-auto',
 			widthVars: {},
 		};
 	}
 
 	if ( mode === 'full' ) {
 		return {
-			widthClass: 'lb-width-full',
+			widthClass: 'glt-width-full',
 			widthVars: {},
 		};
 	}
@@ -266,11 +266,11 @@ export function buildWidthVars( attributes, min = 10 ) {
 	const wM = clamp( attributes.widthMobile );
 
 	return {
-		widthClass: 'lb-has-custom-width',
+		widthClass: 'glt-has-custom-width',
 		widthVars: {
-			'--lb-width-d': `${ wD }%`,
-			'--lb-width-t': `${ wT }%`,
-			'--lb-width-m': `${ wM }%`,
+			'--glt-width-d': `${ wD }%`,
+			'--glt-width-t': `${ wT }%`,
+			'--glt-width-m': `${ wM }%`,
 		},
 	};
 }

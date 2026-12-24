@@ -1,9 +1,9 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "langblock/switcher",
+	"name": "glotara/switcher",
 	"version": "1.0.0",
-	"title": "LangBlock Language Switcher",
+	"title": "Glotara Language Switcher",
 	"category": "widgets",
 	"description": "Fully editable FSE language switcher block with dropdown, single button & inline list modes, WP Font Library typography, local SVG flags, and optional Polylang sync.",
 	"keywords": [
@@ -13,9 +13,9 @@
 		"translation",
 		"header",
 		"navigation",
-		"langblock"
+		"glotara"
 	],
-	"textdomain": "langblock",
+	"textdomain": "glotara-language-switcher",
 	"supports": {
 		"html": false,
 		"anchor": true,

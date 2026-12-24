@@ -16,41 +16,41 @@ export function ResponsiveLabel( { label, activeDevice, onSelectDevice } ) {
 	const devices = [
 		{
 			id: 'Desktop',
-			label: __( 'Desktop (1025px+)', 'langblock' ),
+			label: __( 'Desktop (1025px+)', 'glotara-language-switcher' ),
 			short: 'D',
 		},
 		{
 			id: 'Tablet',
-			label: __( 'Tablet (768px–1024px)', 'langblock' ),
+			label: __( 'Tablet (768px–1024px)', 'glotara-language-switcher' ),
 			short: 'T',
 		},
 		{
 			id: 'Mobile',
-			label: __( 'Mobile (0–767px)', 'langblock' ),
+			label: __( 'Mobile (0–767px)', 'glotara-language-switcher' ),
 			short: 'M',
 		},
 	];
 
 	return (
-		<span className="lb-responsive-label">
-			<span className="lb-responsive-label__text">{ label }</span>
+		<span className="glt-responsive-label">
+			<span className="glt-responsive-label__text">{ label }</span>
 			<span
-				className="lb-device-pills"
+				className="glt-device-pills"
 				role="group"
-				aria-label={ __( 'Responsive device selector', 'langblock' ) }
+				aria-label={ __( 'Responsive device selector', 'glotara-language-switcher' ) }
 			>
 				{ devices.map( ( device ) => {
 					const isActive = activeDevice === device.id;
 					const switchLabel = sprintf(
 						/* translators: %s: Device name. */
-						__( 'Switch to %s', 'langblock' ),
+						__( 'Switch to %s', 'glotara-language-switcher' ),
 						device.label
 					);
 					return (
 						<button
 							key={ device.id }
 							type="button"
-							className={ `lb-device-pill${
+							className={ `glt-device-pill${
 								isActive ? ' is-active' : ''
 							}` }
 							onClick={ () => onSelectDevice( device.id ) }
@@ -82,26 +82,26 @@ export function ContainerWidthControl( {
 	const wM = attributes.widthMobile ?? 100;
 
 	return (
-		<div className="lb-width-control">
+		<div className="glt-width-control">
 			<SelectControl
-				label={ __( 'Container Width Mode', 'langblock' ) }
+				label={ __( 'Container Width Mode', 'glotara-language-switcher' ) }
 				value={ widthMode }
 				options={ [
 					{
 						label: __(
 							'Auto Fit (Recommended for Header & Nav)',
-							'langblock'
+							'glotara-language-switcher'
 						),
 						value: 'auto',
 					},
 					{
-						label: __( 'Full Width (100%)', 'langblock' ),
+						label: __( 'Full Width (100%)', 'glotara-language-switcher' ),
 						value: 'full',
 					},
 					{
 						label: __(
 							'Custom Responsive Width (%)',
-							'langblock'
+							'glotara-language-switcher'
 						),
 						value: 'custom',
 					},
@@ -118,7 +118,7 @@ export function ContainerWidthControl( {
 							<ResponsiveLabel
 								label={ __(
 									'Container Width (%)',
-									'langblock'
+									'glotara-language-switcher'
 								) }
 								activeDevice={ activeDevice }
 								onSelectDevice={ onSelectDevice }
@@ -137,7 +137,7 @@ export function ContainerWidthControl( {
 							/* translators: 1: Desktop %, 2: Tablet %, 3: Mobile %. */
 							__(
 								'D: %1$d%% · T: %2$d%% · M: %3$d%%',
-								'langblock'
+								'glotara-language-switcher'
 							),
 							wD,
 							wT,
@@ -154,7 +154,7 @@ export function ContainerWidthControl( {
 
 export function StateTabs( { value, onChange, options, ariaLabel } ) {
 	return (
-		<div className="lb-state-tabs">
+		<div className="glt-state-tabs">
 			<div
 				role="group"
 				className="components-button-group"
@@ -190,27 +190,27 @@ export function ThemeColorControl( {
 	const isUnset = ! value || String( value ).trim() === '';
 	const transparentActive = ! isUnset && isTransparentColor( value );
 	const displayValue = isUnset
-		? __( 'Theme Inherit', 'langblock' )
+		? __( 'Theme Inherit', 'glotara-language-switcher' )
 		: transparentActive
-		? __( 'Transparent', 'langblock' )
+		? __( 'Transparent', 'glotara-language-switcher' )
 		: value;
 
 	return (
-		<div className="lb-color-row">
-			<span className="lb-color-row__label">{ label }</span>
+		<div className="glt-color-row">
+			<span className="glt-color-row__label">{ label }</span>
 			<Dropdown
 				popoverProps={ { placement: 'left-start' } }
 				renderToggle={ ( { isOpen, onToggle } ) => (
 					<button
 						type="button"
-						className={ `lb-color-row__trigger${
+						className={ `glt-color-row__trigger${
 							isUnset || transparentActive ? ' is-transparent' : ''
 						}` }
 						onClick={ onToggle }
 						aria-expanded={ isOpen }
 						aria-label={ sprintf(
 							/* translators: %s: Color control label. */
-							__( 'Select %s', 'langblock' ),
+							__( 'Select %s', 'glotara-language-switcher' ),
 							label
 						) }
 					>
@@ -221,16 +221,16 @@ export function ThemeColorControl( {
 									: value
 							}
 						/>
-						<span className="lb-color-row__value">
+						<span className="glt-color-row__value">
 							{ displayValue }
 						</span>
 					</button>
 				) }
 				renderContent={ () => (
-					<div className="lb-color-popover">
-						<div className="lb-color-popover__header">
+					<div className="glt-color-popover">
+						<div className="glt-color-popover__header">
 							<span>{ label }</span>
-							<div className="lb-color-popover__actions">
+							<div className="glt-color-popover__actions">
 								<Button
 									variant={
 										transparentActive
@@ -240,14 +240,14 @@ export function ThemeColorControl( {
 									size="small"
 									onClick={ () => onChange( 'transparent' ) }
 								>
-									{ __( 'Transparent', 'langblock' ) }
+									{ __( 'Transparent', 'glotara-language-switcher' ) }
 								</Button>
 								<Button
 									variant="tertiary"
 									size="small"
 									onClick={ () => onChange( defaultValue ) }
 								>
-									{ __( 'Inherit / Reset', 'langblock' ) }
+									{ __( 'Inherit / Reset', 'glotara-language-switcher' ) }
 								</Button>
 							</div>
 						</div>
@@ -295,7 +295,7 @@ export function FlagPickerControl( {
 			renderToggle={ ( { isOpen, onToggle } ) => (
 				<button
 					type="button"
-					className="lb-flag-picker-trigger"
+					className="glt-flag-picker-trigger"
 					onClick={ onToggle }
 					aria-expanded={ isOpen }
 				>
@@ -303,34 +303,34 @@ export function FlagPickerControl( {
 						<img
 							src={ currentSvg }
 							alt=""
-							className="lb-flag-picker-trigger__img"
+							className="glt-flag-picker-trigger__img"
 						/>
 					) : (
-						<span className="lb-flag-picker-trigger__none">—</span>
+						<span className="glt-flag-picker-trigger__none">—</span>
 					) }
-					<span className="lb-flag-picker-trigger__text">
+					<span className="glt-flag-picker-trigger__text">
 						{ selectedMeta
 							? `${ selectedMeta.name } (${ selectedMeta.code.toUpperCase() })`
-							: __( 'No Flag', 'langblock' ) }
+							: __( 'No Flag', 'glotara-language-switcher' ) }
 					</span>
 				</button>
 			) }
 			renderContent={ ( { onClose } ) => (
-				<div className="lb-flag-popover">
+				<div className="glt-flag-popover">
 					<TextControl
 						placeholder={ __(
 							'Search country or code (tr, us, gb…)',
-							'langblock'
+							'glotara-language-switcher'
 						) }
 						value={ search }
 						onChange={ setSearch }
 						__nextHasNoMarginBottom={ true }
 						__next40pxDefaultSize={ true }
 					/>
-					<div className="lb-flag-popover__grid">
+					<div className="glt-flag-popover__grid">
 						<button
 							type="button"
-							className={ `lb-flag-option${
+							className={ `glt-flag-option${
 								! value ? ' is-selected' : ''
 							}` }
 							onClick={ () => {
@@ -338,7 +338,7 @@ export function FlagPickerControl( {
 								onClose();
 							} }
 						>
-							<span className="lb-flag-option__code">NONE</span>
+							<span className="glt-flag-option__code">NONE</span>
 						</button>
 						{ filteredFlags.map( ( flag ) => {
 							const url = getLocalFlagUrl(
@@ -351,7 +351,7 @@ export function FlagPickerControl( {
 								<button
 									key={ flag.code }
 									type="button"
-									className={ `lb-flag-option${
+									className={ `glt-flag-option${
 										isSelected ? ' is-selected' : ''
 									}` }
 									title={ flag.name }
@@ -364,10 +364,10 @@ export function FlagPickerControl( {
 										<img
 											src={ url }
 											alt=""
-											className="lb-flag-option__img"
+											className="glt-flag-option__img"
 										/>
 									) }
-									<span className="lb-flag-option__code">
+									<span className="glt-flag-option__code">
 										{ flag.code.toUpperCase() }
 									</span>
 								</button>

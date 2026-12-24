@@ -19,7 +19,7 @@ import {
 	ToolbarGroup,
 	ToolbarButton,
 } from '@wordpress/components';
-import { LANGBLOCK_ICONS } from '../../shared/icons';
+import { GLOTARA_ICONS } from '../../shared/icons';
 import { getLocalFlagUrl } from '../../shared/flags-data';
 import {
 	usePreviewDevice,
@@ -52,27 +52,27 @@ const DROPDOWN_SHADOWS = {
 
 const MODE_OPTIONS = [
 	{
-		label: __( 'Dropdown Menu', 'langblock' ),
+		label: __( 'Dropdown Menu', 'glotara-language-switcher' ),
 		value: 'dropdown',
 	},
 	{
-		label: __( 'Single Button (Target Language)', 'langblock' ),
+		label: __( 'Single Button (Target Language)', 'glotara-language-switcher' ),
 		value: 'button',
 	},
 	{
-		label: __( 'Inline List (Side by Side)', 'langblock' ),
+		label: __( 'Inline List (Side by Side)', 'glotara-language-switcher' ),
 		value: 'inline',
 	},
 ];
 
 const ALIGN_OPTIONS = [
-	{ label: __( 'Left', 'langblock' ), value: 'left' },
-	{ label: __( 'Center', 'langblock' ), value: 'center' },
-	{ label: __( 'Right', 'langblock' ), value: 'right' },
+	{ label: __( 'Left', 'glotara-language-switcher' ), value: 'left' },
+	{ label: __( 'Center', 'glotara-language-switcher' ), value: 'center' },
+	{ label: __( 'Right', 'glotara-language-switcher' ), value: 'right' },
 ];
 
 const WEIGHT_OPTIONS = [
-	{ label: __( 'Inherit from Header / Theme', 'langblock' ), value: '' },
+	{ label: __( 'Inherit from Header / Theme', 'glotara-language-switcher' ), value: '' },
 	{ label: '300 (Light)', value: '300' },
 	{ label: '400 (Regular)', value: '400' },
 	{ label: '500 (Medium)', value: '500' },
@@ -179,7 +179,7 @@ export default function Edit( { attributes, setAttributes } ) {
 	const { widthClass, widthVars } = buildWidthVars( attributes, 10 );
 
 	const initialConfig =
-		( typeof window !== 'undefined' && window.langblockEditorConfig ) || {};
+		( typeof window !== 'undefined' && window.glotaraEditorConfig ) || {};
 
 	const [ pllContext, setPllContext ] = useState( {
 		loaded: false,
@@ -194,7 +194,7 @@ export default function Edit( { attributes, setAttributes } ) {
 
 	useEffect( () => {
 		let isMounted = true;
-		apiFetch( { path: '/langblock/v1/context' } )
+		apiFetch( { path: '/glotara/v1/context' } )
 			.then( ( res ) => {
 				if ( isMounted && res && typeof res === 'object' ) {
 					setPllContext( {
@@ -416,78 +416,78 @@ export default function Edit( { attributes, setAttributes } ) {
 
 	const styleVars = {
 		...widthVars,
-		'--lb-flag-w': `${ flagSize }px`,
-		'--lb-flag-h': isSquareFlag
+		'--glt-flag-w': `${ flagSize }px`,
+		'--glt-flag-h': isSquareFlag
 			? `${ flagSize }px`
 			: `${ Math.round( flagSize * 0.75 ) }px`,
-		'--lb-item-gap': `${ itemGap }px`,
-		'--lb-chev-size': `${ chevronSize }px`,
-		'--lb-inline-gap': `${ inlineGap }px`,
-		'--lb-btn-py': `${ btnPaddingY }px`,
-		'--lb-btn-px': `${ btnPaddingX }px`,
-		'--lb-btn-bw': `${ btnBorderWidth }px`,
-		'--lb-btn-radius': `${ btnBorderRadius }px`,
-		'--lb-dd-offset': `${ dropdownOffset }px`,
-		'--lb-dd-min-w': `${ dropdownMinWidth }px`,
-		'--lb-dd-pad': `${ dropdownPadding }px`,
-		'--lb-dd-item-py': `${ dropdownItemPaddingY }px`,
-		'--lb-dd-item-px': `${ dropdownItemPaddingX }px`,
-		'--lb-dd-item-gap': `${ dropdownItemGap }px`,
-		'--lb-dd-bw': `${ dropdownBorderWidth }px`,
-		'--lb-dd-radius': `${ dropdownBorderRadius }px`,
-		'--lb-dd-item-radius': `${ dropdownItemRadius }px`,
-		'--lb-dd-shadow': DROPDOWN_SHADOWS[ dropdownShadow ] || DROPDOWN_SHADOWS.md,
+		'--glt-item-gap': `${ itemGap }px`,
+		'--glt-chev-size': `${ chevronSize }px`,
+		'--glt-inline-gap': `${ inlineGap }px`,
+		'--glt-btn-py': `${ btnPaddingY }px`,
+		'--glt-btn-px': `${ btnPaddingX }px`,
+		'--glt-btn-bw': `${ btnBorderWidth }px`,
+		'--glt-btn-radius': `${ btnBorderRadius }px`,
+		'--glt-dd-offset': `${ dropdownOffset }px`,
+		'--glt-dd-min-w': `${ dropdownMinWidth }px`,
+		'--glt-dd-pad': `${ dropdownPadding }px`,
+		'--glt-dd-item-py': `${ dropdownItemPaddingY }px`,
+		'--glt-dd-item-px': `${ dropdownItemPaddingX }px`,
+		'--glt-dd-item-gap': `${ dropdownItemGap }px`,
+		'--glt-dd-bw': `${ dropdownBorderWidth }px`,
+		'--glt-dd-radius': `${ dropdownBorderRadius }px`,
+		'--glt-dd-item-radius': `${ dropdownItemRadius }px`,
+		'--glt-dd-shadow': DROPDOWN_SHADOWS[ dropdownShadow ] || DROPDOWN_SHADOWS.md,
 	};
 
 	if ( btnShadow && btnShadow !== 'none' && BUTTON_SHADOWS[ btnShadow ] ) {
-		styleVars[ '--lb-btn-shadow' ] = BUTTON_SHADOWS[ btnShadow ];
+		styleVars[ '--glt-btn-shadow' ] = BUTTON_SHADOWS[ btnShadow ];
 	}
 	if ( fontFamily ) {
-		styleVars[ '--lb-ff' ] = fontFamily;
+		styleVars[ '--glt-ff' ] = fontFamily;
 	}
 	if ( normalizedFontSize ) {
-		styleVars[ '--lb-fs' ] = normalizedFontSize;
+		styleVars[ '--glt-fs' ] = normalizedFontSize;
 	}
 	if ( fontWeight ) {
-		styleVars[ '--lb-fw' ] = fontWeight;
+		styleVars[ '--glt-fw' ] = fontWeight;
 	}
 	if ( fontStyle ) {
-		styleVars[ '--lb-fst' ] = fontStyle;
+		styleVars[ '--glt-fst' ] = fontStyle;
 	}
 	if ( lineHeight ) {
-		styleVars[ '--lb-lh' ] = lineHeight;
+		styleVars[ '--glt-lh' ] = lineHeight;
 	}
 	if ( letterSpacing ) {
-		styleVars[ '--lb-ls' ] = letterSpacing;
+		styleVars[ '--glt-ls' ] = letterSpacing;
 	}
 	if ( textTransform ) {
-		styleVars[ '--lb-tt' ] = textTransform;
+		styleVars[ '--glt-tt' ] = textTransform;
 	}
 	if ( normalizedDdFontSize ) {
-		styleVars[ '--lb-dd-fs' ] = normalizedDdFontSize;
+		styleVars[ '--glt-dd-fs' ] = normalizedDdFontSize;
 	}
 	if ( dropdownFontWeight ) {
-		styleVars[ '--lb-dd-fw' ] = dropdownFontWeight;
+		styleVars[ '--glt-dd-fw' ] = dropdownFontWeight;
 	}
 
 	const colorPairs = [
-		[ 'btnTextColor', '--lb-btn-color' ],
-		[ 'btnBgColor', '--lb-btn-bg' ],
-		[ 'btnBorderColor', '--lb-btn-border' ],
-		[ 'btnHoverTextColor', '--lb-btn-hover-color' ],
-		[ 'btnHoverBgColor', '--lb-btn-hover-bg' ],
-		[ 'btnHoverBorderColor', '--lb-btn-hover-border' ],
-		[ 'inlineActiveTextColor', '--lb-inline-active-color' ],
-		[ 'inlineActiveBgColor', '--lb-inline-active-bg' ],
-		[ 'inlineActiveBorderColor', '--lb-inline-active-border' ],
-		[ 'inlineSeparatorColor', '--lb-sep-color' ],
-		[ 'dropdownBgColor', '--lb-dd-bg' ],
-		[ 'dropdownBorderColor', '--lb-dd-border' ],
-		[ 'dropdownTextColor', '--lb-dd-color' ],
-		[ 'dropdownHoverTextColor', '--lb-dd-hover-color' ],
-		[ 'dropdownHoverBgColor', '--lb-dd-hover-bg' ],
-		[ 'dropdownActiveTextColor', '--lb-dd-active-color' ],
-		[ 'dropdownActiveBgColor', '--lb-dd-active-bg' ],
+		[ 'btnTextColor', '--glt-btn-color' ],
+		[ 'btnBgColor', '--glt-btn-bg' ],
+		[ 'btnBorderColor', '--glt-btn-border' ],
+		[ 'btnHoverTextColor', '--glt-btn-hover-color' ],
+		[ 'btnHoverBgColor', '--glt-btn-hover-bg' ],
+		[ 'btnHoverBorderColor', '--glt-btn-hover-border' ],
+		[ 'inlineActiveTextColor', '--glt-inline-active-color' ],
+		[ 'inlineActiveBgColor', '--glt-inline-active-bg' ],
+		[ 'inlineActiveBorderColor', '--glt-inline-active-border' ],
+		[ 'inlineSeparatorColor', '--glt-sep-color' ],
+		[ 'dropdownBgColor', '--glt-dd-bg' ],
+		[ 'dropdownBorderColor', '--glt-dd-border' ],
+		[ 'dropdownTextColor', '--glt-dd-color' ],
+		[ 'dropdownHoverTextColor', '--glt-dd-hover-color' ],
+		[ 'dropdownHoverBgColor', '--glt-dd-hover-bg' ],
+		[ 'dropdownActiveTextColor', '--glt-dd-active-color' ],
+		[ 'dropdownActiveBgColor', '--glt-dd-active-bg' ],
 	];
 	colorPairs.forEach( ( [ key, cssVar ] ) => {
 		if ( attributes[ key ] ) {
@@ -496,12 +496,12 @@ export default function Edit( { attributes, setAttributes } ) {
 	} );
 
 	const rootClasses = [
-		'lb-switcher',
-		'lb-editor-root',
+		'glt-switcher',
+		'glt-editor-root',
 		widthClass,
-		`lb-switcher--editor-align-${ activeAlign }`,
-		`lb-switcher--flag-${ flagShape }`,
-		`lb-switcher--dd-${ dropdownAlign }`,
+		`glt-switcher--editor-align-${ activeAlign }`,
+		`glt-switcher--flag-${ flagShape }`,
+		`glt-switcher--dd-${ dropdownAlign }`,
 	]
 		.filter( Boolean )
 		.join( ' ' );
@@ -509,14 +509,14 @@ export default function Edit( { attributes, setAttributes } ) {
 	const blockProps = useBlockProps( {
 		className: rootClasses,
 		style: styleVars,
-		'data-lb-device': deviceLower,
+		'data-glt-device': deviceLower,
 	} );
 
 	const renderFlagOrGlobe = ( item, useGlobe = false ) => {
 		if ( useGlobe ) {
 			return (
-				<span className="lb-switcher__globe" aria-hidden="true">
-					{ LANGBLOCK_ICONS.globe }
+				<span className="glt-switcher__globe" aria-hidden="true">
+					{ GLOTARA_ICONS.globe }
 				</span>
 			);
 		}
@@ -525,11 +525,11 @@ export default function Edit( { attributes, setAttributes } ) {
 		}
 		if ( item.customFlagUrl ) {
 			return (
-				<span className="lb-switcher__flag" aria-hidden="true">
+				<span className="glt-switcher__flag" aria-hidden="true">
 					<img
 						src={ item.customFlagUrl }
 						alt=""
-						className="lb-switcher__flag-img"
+						className="glt-switcher__flag-img"
 					/>
 				</span>
 			);
@@ -543,11 +543,11 @@ export default function Edit( { attributes, setAttributes } ) {
 			return null;
 		}
 		return (
-			<span className="lb-switcher__flag" aria-hidden="true">
+			<span className="glt-switcher__flag" aria-hidden="true">
 				<img
 					src={ svgUrl }
 					alt=""
-					className="lb-switcher__flag-img"
+					className="glt-switcher__flag-img"
 				/>
 			</span>
 		);
@@ -568,7 +568,7 @@ export default function Edit( { attributes, setAttributes } ) {
 			textVal = item.code || item.label || 'LANG';
 		}
 		const textNode = textVal ? (
-			<span className="lb-switcher__text">{ textVal }</span>
+			<span className="glt-switcher__text">{ textVal }</span>
 		) : null;
 
 		return flagPosition === 'right' ? (
@@ -594,10 +594,10 @@ export default function Edit( { attributes, setAttributes } ) {
 
 	const modeShortLabel = ( m ) =>
 		m === 'dropdown'
-			? __( 'Dropdown', 'langblock' )
+			? __( 'Dropdown', 'glotara-language-switcher' )
 			: m === 'button'
-			? __( 'Button', 'langblock' )
-			: __( 'Inline', 'langblock' );
+			? __( 'Button', 'glotara-language-switcher' )
+			: __( 'Inline', 'glotara-language-switcher' );
 
 	return (
 		<>
@@ -611,8 +611,8 @@ export default function Edit( { attributes, setAttributes } ) {
 							}
 						>
 							{ previewDropdownOpen
-								? __( 'Close Menu Preview', 'langblock' )
-								: __( 'Preview Menu Open', 'langblock' ) }
+								? __( 'Close Menu Preview', 'glotara-language-switcher' )
+								: __( 'Preview Menu Open', 'glotara-language-switcher' ) }
 						</ToolbarButton>
 					</ToolbarGroup>
 				</BlockControls>
@@ -620,24 +620,24 @@ export default function Edit( { attributes, setAttributes } ) {
 
 			<InspectorControls>
 				<PanelBody
-					title={ __( 'Language Source & Items', 'langblock' ) }
+					title={ __( 'Language Source & Items', 'glotara-language-switcher' ) }
 					initialOpen={ true }
 				>
 					<SelectControl
-						label={ __( 'Data Source', 'langblock' ) }
+						label={ __( 'Data Source', 'glotara-language-switcher' ) }
 						value={ sourceMode }
 						options={ [
 							{
 								label: __(
 									'Manual Links (Standalone)',
-									'langblock'
+									'glotara-language-switcher'
 								),
 								value: 'manual',
 							},
 							{
 								label: __(
 									'Polylang (Automatic Sync)',
-									'langblock'
+									'glotara-language-switcher'
 								),
 								value: 'polylang',
 							},
@@ -653,11 +653,11 @@ export default function Edit( { attributes, setAttributes } ) {
 						<ToggleControl
 							label={ __(
 								'Hide Active / Current Language',
-								'langblock'
+								'glotara-language-switcher'
 							) }
 							help={ __(
 								'Hides the active language from the dropdown/inline list, or turns a 2-language setup into a single direct switch button.',
-								'langblock'
+								'glotara-language-switcher'
 							) }
 							checked={ Boolean( hideCurrent ) }
 							onChange={ ( val ) =>
@@ -667,22 +667,22 @@ export default function Edit( { attributes, setAttributes } ) {
 						/>
 					</div>
 
-					<hr className="lb-divider" />
+					<hr className="glt-divider" />
 
 					{ sourceMode === 'polylang' ? (
-						<div className="lb-polylang-settings">
+						<div className="glt-polylang-settings">
 							{ pllContext.polylangActive ? (
 								<Notice
 									status="success"
 									isDismissible={ false }
-									className="lb-editor-notice"
+									className="glt-editor-notice"
 								>
 									{ pllContext.languages.length > 0
 										? sprintf(
 												/* translators: %s: Comma-separated detected Polylang languages. */
 												__(
 													'Polylang detected (%s). Page translations will link automatically.',
-													'langblock'
+													'glotara-language-switcher'
 												),
 												pllContext.languages
 													.map( ( l ) => l.code )
@@ -690,18 +690,18 @@ export default function Edit( { attributes, setAttributes } ) {
 										  )
 										: __(
 												'Polylang is active. Add languages under Languages → Languages.',
-												'langblock'
+												'glotara-language-switcher'
 										  ) }
 								</Notice>
 							) : (
 								<Notice
 									status="warning"
 									isDismissible={ false }
-									className="lb-editor-notice"
+									className="glt-editor-notice"
 								>
 									{ __(
 										'Polylang is not active on this site. Showing sample TR / EN preview in the editor; block outputs nothing on the frontend until Polylang is activated or switched to Manual Links.',
-										'langblock'
+										'glotara-language-switcher'
 									) }
 								</Notice>
 							) }
@@ -709,28 +709,28 @@ export default function Edit( { attributes, setAttributes } ) {
 							<SelectControl
 								label={ __(
 									'English Flag Style',
-									'langblock'
+									'glotara-language-switcher'
 								) }
 								value={ englishFlag }
 								options={ [
 									{
 										label: __(
 											'United States (US)',
-											'langblock'
+											'glotara-language-switcher'
 										),
 										value: 'us',
 									},
 									{
 										label: __(
 											'United Kingdom (GB)',
-											'langblock'
+											'glotara-language-switcher'
 										),
 										value: 'gb',
 									},
 									{
 										label: __(
 											'Auto (Match Polylang Locale)',
-											'langblock'
+											'glotara-language-switcher'
 										),
 										value: 'auto',
 									},
@@ -746,11 +746,11 @@ export default function Edit( { attributes, setAttributes } ) {
 								<TextControl
 									label={ __(
 										'Flag Overrides (Optional)',
-										'langblock'
+										'glotara-language-switcher'
 									) }
 									help={ __(
 										'Map language slugs to bundled flag codes, e.g. en:us, ar:ae, pt:br',
-										'langblock'
+										'glotara-language-switcher'
 									) }
 									placeholder="en:us, ar:ae"
 									value={ flagOverrides }
@@ -766,7 +766,7 @@ export default function Edit( { attributes, setAttributes } ) {
 								<ToggleControl
 									label={ __(
 										'Link to Homepage if Untranslated',
-										'langblock'
+										'glotara-language-switcher'
 									) }
 									checked={ Boolean( pllForceHome ) }
 									onChange={ ( val ) =>
@@ -780,7 +780,7 @@ export default function Edit( { attributes, setAttributes } ) {
 								<ToggleControl
 									label={ __(
 										'Hide Languages Missing Translation',
-										'langblock'
+										'glotara-language-switcher'
 									) }
 									checked={ Boolean( pllHideUntranslated ) }
 									onChange={ ( val ) =>
@@ -796,7 +796,7 @@ export default function Edit( { attributes, setAttributes } ) {
 								<ToggleControl
 									label={ __(
 										'Hide Languages with No Published Posts',
-										'langblock'
+										'glotara-language-switcher'
 									) }
 									checked={ Boolean( pllHideEmpty ) }
 									onChange={ ( val ) =>
@@ -807,37 +807,37 @@ export default function Edit( { attributes, setAttributes } ) {
 							</div>
 						</div>
 					) : (
-						<div className="lb-manual-list">
+						<div className="glt-manual-list">
 							{ safeManualItems.map( ( item, idx ) => (
-								<div key={ idx } className="lb-manual-card">
-									<div className="lb-manual-card__header">
-										<span className="lb-manual-card__badge">
+								<div key={ idx } className="glt-manual-card">
+									<div className="glt-manual-card__header">
+										<span className="glt-manual-card__badge">
 											{ item.code || `#${ idx + 1 }` }
 											{ item.isCurrent
 												? ` · ${ __(
 														'Active',
-														'langblock'
+														'glotara-language-switcher'
 												  ) }`
 												: '' }
 										</span>
-										<div className="lb-manual-card__actions">
+										<div className="glt-manual-card__actions">
 											<button
 												type="button"
-												className="lb-mini-btn"
+												className="glt-mini-btn"
 												disabled={ idx === 0 }
 												onClick={ () =>
 													moveManualItem( idx, -1 )
 												}
 												aria-label={ __(
 													'Move up',
-													'langblock'
+													'glotara-language-switcher'
 												) }
 											>
 												↑
 											</button>
 											<button
 												type="button"
-												className="lb-mini-btn"
+												className="glt-mini-btn"
 												disabled={
 													idx ===
 													safeManualItems.length - 1
@@ -847,14 +847,14 @@ export default function Edit( { attributes, setAttributes } ) {
 												}
 												aria-label={ __(
 													'Move down',
-													'langblock'
+													'glotara-language-switcher'
 												) }
 											>
 												↓
 											</button>
 											<button
 												type="button"
-												className="lb-mini-btn is-danger"
+												className="glt-mini-btn is-danger"
 												disabled={
 													safeManualItems.length <= 1
 												}
@@ -863,7 +863,7 @@ export default function Edit( { attributes, setAttributes } ) {
 												}
 												aria-label={ __(
 													'Remove language',
-													'langblock'
+													'glotara-language-switcher'
 												) }
 											>
 												×
@@ -871,9 +871,9 @@ export default function Edit( { attributes, setAttributes } ) {
 										</div>
 									</div>
 
-									<div className="lb-manual-card__row-2">
+									<div className="glt-manual-card__row-2">
 										<TextControl
-											label={ __( 'Code', 'langblock' ) }
+											label={ __( 'Code', 'glotara-language-switcher' ) }
 											value={ item.code }
 											placeholder="EN"
 											onChange={ ( val ) =>
@@ -885,7 +885,7 @@ export default function Edit( { attributes, setAttributes } ) {
 											__next40pxDefaultSize={ true }
 										/>
 										<TextControl
-											label={ __( 'Label', 'langblock' ) }
+											label={ __( 'Label', 'glotara-language-switcher' ) }
 											value={ item.label }
 											placeholder="English"
 											onChange={ ( val ) =>
@@ -901,7 +901,7 @@ export default function Edit( { attributes, setAttributes } ) {
 									<TextControl
 										label={ __(
 											'Target URL',
-											'langblock'
+											'glotara-language-switcher'
 										) }
 										value={ item.url }
 										placeholder="/en/"
@@ -914,9 +914,9 @@ export default function Edit( { attributes, setAttributes } ) {
 										__next40pxDefaultSize={ true }
 									/>
 
-									<div className="lb-manual-card__flag">
-										<span className="lb-manual-card__sublabel">
-											{ __( 'Flag Icon', 'langblock' ) }
+									<div className="glt-manual-card__flag">
+										<span className="glt-manual-card__sublabel">
+											{ __( 'Flag Icon', 'glotara-language-switcher' ) }
 										</span>
 										<FlagPickerControl
 											value={ item.flagCode }
@@ -947,7 +947,7 @@ export default function Edit( { attributes, setAttributes } ) {
 												allowedTypes={ [ 'image' ] }
 												value={ item.customFlagId }
 												render={ ( { open } ) => (
-													<div className="lb-custom-flag-bar">
+													<div className="glt-custom-flag-bar">
 														<Button
 															variant="tertiary"
 															size="small"
@@ -956,11 +956,11 @@ export default function Edit( { attributes, setAttributes } ) {
 															{ item.customFlagId
 																? __(
 																		'Replace Custom Icon',
-																		'langblock'
+																		'glotara-language-switcher'
 																  )
 																: __(
 																		'Upload Custom Icon',
-																		'langblock'
+																		'glotara-language-switcher'
 																  ) }
 														</Button>
 														{ item.customFlagId >
@@ -984,7 +984,7 @@ export default function Edit( { attributes, setAttributes } ) {
 															>
 																{ __(
 																	'Clear',
-																	'langblock'
+																	'glotara-language-switcher'
 																) }
 															</Button>
 														) }
@@ -994,11 +994,11 @@ export default function Edit( { attributes, setAttributes } ) {
 										</MediaUploadCheck>
 									</div>
 
-									<div className="lb-manual-card__toggles">
+									<div className="glt-manual-card__toggles">
 										<ToggleControl
 											label={ __(
 												'Current Page Language',
-												'langblock'
+												'glotara-language-switcher'
 											) }
 											checked={ item.isCurrent }
 											onChange={ ( val ) =>
@@ -1011,7 +1011,7 @@ export default function Edit( { attributes, setAttributes } ) {
 										<ToggleControl
 											label={ __(
 												'Open in New Tab',
-												'langblock'
+												'glotara-language-switcher'
 											) }
 											checked={ item.openInNewTab }
 											onChange={ ( val ) =>
@@ -1028,9 +1028,9 @@ export default function Edit( { attributes, setAttributes } ) {
 							<Button
 								variant="secondary"
 								onClick={ addManualItem }
-								className="lb-add-lang-btn"
+								className="glt-add-lang-btn"
 							>
-								{ __( '+ Add Language', 'langblock' ) }
+								{ __( '+ Add Language', 'glotara-language-switcher' ) }
 							</Button>
 						</div>
 					) }
@@ -1039,14 +1039,14 @@ export default function Edit( { attributes, setAttributes } ) {
 				<PanelBody
 					title={ __(
 						'Responsive Mode & Layout',
-						'langblock'
+						'glotara-language-switcher'
 					) }
 					initialOpen={ true }
 				>
 					<SelectControl
 						label={
 							<ResponsiveLabel
-								label={ __( 'Display Mode', 'langblock' ) }
+								label={ __( 'Display Mode', 'glotara-language-switcher' ) }
 								activeDevice={ activeDevice }
 								onSelectDevice={ setPreviewDevice }
 							/>
@@ -1062,7 +1062,7 @@ export default function Edit( { attributes, setAttributes } ) {
 							/* translators: 1: Desktop mode, 2: Tablet mode, 3: Mobile mode. */
 							__(
 								'D: %1$s · T: %2$s · M: %3$s',
-								'langblock'
+								'glotara-language-switcher'
 							),
 							modeShortLabel( modeDesktop ),
 							modeShortLabel( modeTablet ),
@@ -1076,7 +1076,7 @@ export default function Edit( { attributes, setAttributes } ) {
 						<SelectControl
 							label={
 								<ResponsiveLabel
-									label={ __( 'Alignment', 'langblock' ) }
+									label={ __( 'Alignment', 'glotara-language-switcher' ) }
 									activeDevice={ activeDevice }
 									onSelectDevice={ setPreviewDevice }
 								/>
@@ -1093,7 +1093,7 @@ export default function Edit( { attributes, setAttributes } ) {
 						/>
 					</div>
 
-					<hr className="lb-divider" />
+					<hr className="glt-divider" />
 
 					<ContainerWidthControl
 						attributes={ attributes }
@@ -1105,29 +1105,29 @@ export default function Edit( { attributes, setAttributes } ) {
 				</PanelBody>
 
 				<PanelBody
-					title={ __( 'Flag & Label Format', 'langblock' ) }
+					title={ __( 'Flag & Label Format', 'glotara-language-switcher' ) }
 					initialOpen={ false }
 				>
 					<SelectControl
-						label={ __( 'Label Format', 'langblock' ) }
+						label={ __( 'Label Format', 'glotara-language-switcher' ) }
 						value={ labelFormat }
 						options={ [
 							{
 								label: __(
 									'Full Name (English / Türkçe)',
-									'langblock'
+									'glotara-language-switcher'
 								),
 								value: 'full',
 							},
 							{
 								label: __(
 									'Short Code (EN / TR)',
-									'langblock'
+									'glotara-language-switcher'
 								),
 								value: 'code',
 							},
 							{
-								label: __( 'Flag Only (No Text)', 'langblock' ),
+								label: __( 'Flag Only (No Text)', 'glotara-language-switcher' ),
 								value: 'none',
 							},
 						] }
@@ -1140,7 +1140,7 @@ export default function Edit( { attributes, setAttributes } ) {
 
 					<div style={ { marginTop: '14px' } }>
 						<ToggleControl
-							label={ __( 'Show Country Flag', 'langblock' ) }
+							label={ __( 'Show Country Flag', 'glotara-language-switcher' ) }
 							checked={ Boolean( showFlag ) }
 							onChange={ ( val ) =>
 								setAttributes( { showFlag: val } )
@@ -1154,7 +1154,7 @@ export default function Edit( { attributes, setAttributes } ) {
 							<ToggleControl
 								label={ __(
 									'Use Globe Icon on Dropdown Trigger',
-									'langblock'
+									'glotara-language-switcher'
 								) }
 								checked={ Boolean( showGlobeFallback ) }
 								onChange={ ( val ) =>
@@ -1169,34 +1169,34 @@ export default function Edit( { attributes, setAttributes } ) {
 						<>
 							<div style={ { marginTop: '14px' } }>
 								<SelectControl
-									label={ __( 'Flag Shape', 'langblock' ) }
+									label={ __( 'Flag Shape', 'glotara-language-switcher' ) }
 									value={ flagShape }
 									options={ [
 										{
 											label: __(
 												'Rounded Rectangle (4:3)',
-												'langblock'
+												'glotara-language-switcher'
 											),
 											value: 'rounded',
 										},
 										{
 											label: __(
 												'Sharp Rectangle (4:3)',
-												'langblock'
+												'glotara-language-switcher'
 											),
 											value: 'rect',
 										},
 										{
 											label: __(
 												'Circle (1:1)',
-												'langblock'
+												'glotara-language-switcher'
 											),
 											value: 'circle',
 										},
 										{
 											label: __(
 												'Square (1:1)',
-												'langblock'
+												'glotara-language-switcher'
 											),
 											value: 'square',
 										},
@@ -1211,20 +1211,20 @@ export default function Edit( { attributes, setAttributes } ) {
 
 							<div style={ { marginTop: '14px' } }>
 								<SelectControl
-									label={ __( 'Icon Position', 'langblock' ) }
+									label={ __( 'Icon Position', 'glotara-language-switcher' ) }
 									value={ flagPosition }
 									options={ [
 										{
 											label: __(
 												'Left of Text',
-												'langblock'
+												'glotara-language-switcher'
 											),
 											value: 'left',
 										},
 										{
 											label: __(
 												'Right of Text',
-												'langblock'
+												'glotara-language-switcher'
 											),
 											value: 'right',
 										},
@@ -1241,7 +1241,7 @@ export default function Edit( { attributes, setAttributes } ) {
 								<RangeControl
 									label={ __(
 										'Flag / Icon Size (px)',
-										'langblock'
+										'glotara-language-switcher'
 									) }
 									value={ flagSize }
 									min={ 12 }
@@ -1258,7 +1258,7 @@ export default function Edit( { attributes, setAttributes } ) {
 								<RangeControl
 									label={ __(
 										'Icon-to-Text Gap (px)',
-										'langblock'
+										'glotara-language-switcher'
 									) }
 									value={ itemGap }
 									min={ 2 }
@@ -1278,7 +1278,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					<PanelBody
 						title={ __(
 							'Dropdown & Inline Behavior',
-							'langblock'
+							'glotara-language-switcher'
 						) }
 						initialOpen={ false }
 					>
@@ -1287,7 +1287,7 @@ export default function Edit( { attributes, setAttributes } ) {
 								<ToggleControl
 									label={ __(
 										'Preview Dropdown Open in Editor',
-										'langblock'
+										'glotara-language-switcher'
 									) }
 									checked={ previewDropdownOpen }
 									onChange={ setPreviewDropdownOpen }
@@ -1298,7 +1298,7 @@ export default function Edit( { attributes, setAttributes } ) {
 									<ToggleControl
 										label={ __(
 											'Open Dropdown on Hover (Desktop)',
-											'langblock'
+											'glotara-language-switcher'
 										) }
 										checked={ Boolean(
 											dropdownOpenOnHover
@@ -1316,7 +1316,7 @@ export default function Edit( { attributes, setAttributes } ) {
 									<ToggleControl
 										label={ __(
 											'Show Chevron Arrow',
-											'langblock'
+											'glotara-language-switcher'
 										) }
 										checked={ Boolean( showChevron ) }
 										onChange={ ( val ) =>
@@ -1334,7 +1334,7 @@ export default function Edit( { attributes, setAttributes } ) {
 											<RangeControl
 												label={ __(
 													'Chevron Size (px)',
-													'langblock'
+													'glotara-language-switcher'
 												) }
 												value={ chevronSize }
 												min={ 10 }
@@ -1352,7 +1352,7 @@ export default function Edit( { attributes, setAttributes } ) {
 											<RangeControl
 												label={ __(
 													'Chevron Stroke Width',
-													'langblock'
+													'glotara-language-switcher'
 												) }
 												value={ chevronStrokeWidth }
 												min={ 1 }
@@ -1375,7 +1375,7 @@ export default function Edit( { attributes, setAttributes } ) {
 									<SelectControl
 										label={ __(
 											'Dropdown Menu Alignment',
-											'langblock'
+											'glotara-language-switcher'
 										) }
 										value={ dropdownAlign }
 										options={ ALIGN_OPTIONS }
@@ -1393,7 +1393,7 @@ export default function Edit( { attributes, setAttributes } ) {
 									<RangeControl
 										label={ __(
 											'Menu Top Offset (px)',
-											'langblock'
+											'glotara-language-switcher'
 										) }
 										value={ dropdownOffset }
 										min={ 0 }
@@ -1412,7 +1412,7 @@ export default function Edit( { attributes, setAttributes } ) {
 									<RangeControl
 										label={ __(
 											'Menu Min Width (px)',
-											'langblock'
+											'glotara-language-switcher'
 										) }
 										value={ dropdownMinWidth }
 										min={ 80 }
@@ -1431,7 +1431,7 @@ export default function Edit( { attributes, setAttributes } ) {
 						) }
 
 						{ anyDropdown && anyInline && (
-							<hr className="lb-divider" />
+							<hr className="glt-divider" />
 						) }
 
 						{ anyInline && (
@@ -1439,7 +1439,7 @@ export default function Edit( { attributes, setAttributes } ) {
 								<RangeControl
 									label={ __(
 										'Inline List Gap (px)',
-										'langblock'
+										'glotara-language-switcher'
 									) }
 									value={ inlineGap }
 									min={ 0 }
@@ -1456,35 +1456,35 @@ export default function Edit( { attributes, setAttributes } ) {
 									<SelectControl
 										label={ __(
 											'Inline Separator',
-											'langblock'
+											'glotara-language-switcher'
 										) }
 										value={ inlineSeparator }
 										options={ [
 											{
 												label: __(
 													'None',
-													'langblock'
+													'glotara-language-switcher'
 												),
 												value: 'none',
 											},
 											{
 												label: __(
 													'Vertical Bar ( | )',
-													'langblock'
+													'glotara-language-switcher'
 												),
 												value: 'pipe',
 											},
 											{
 												label: __(
 													'Slash ( / )',
-													'langblock'
+													'glotara-language-switcher'
 												),
 												value: 'slash',
 											},
 											{
 												label: __(
 													'Middle Dot ( · )',
-													'langblock'
+													'glotara-language-switcher'
 												),
 												value: 'dot',
 											},
@@ -1504,15 +1504,15 @@ export default function Edit( { attributes, setAttributes } ) {
 				) }
 
 				<PanelBody
-					title={ __( 'Accessibility', 'langblock' ) }
+					title={ __( 'Accessibility', 'glotara-language-switcher' ) }
 					initialOpen={ false }
 				>
 					<TextControl
 						label={ __(
 							'Accessible Switcher Label',
-							'langblock'
+							'glotara-language-switcher'
 						) }
-						placeholder={ __( 'Language switcher', 'langblock' ) }
+						placeholder={ __( 'Language switcher', 'glotara-language-switcher' ) }
 						value={ ariaLabel }
 						onChange={ ( val ) =>
 							setAttributes( { ariaLabel: val } )
@@ -1527,12 +1527,12 @@ export default function Edit( { attributes, setAttributes } ) {
 				<PanelBody
 					title={ __(
 						'Typography (WP Font Library)',
-						'langblock'
+						'glotara-language-switcher'
 					) }
 					initialOpen={ true }
 				>
 					<SelectControl
-						label={ __( 'Font Family', 'langblock' ) }
+						label={ __( 'Font Family', 'glotara-language-switcher' ) }
 						value={ fontFamily }
 						options={ fontFamilies }
 						onChange={ ( val ) =>
@@ -1540,16 +1540,16 @@ export default function Edit( { attributes, setAttributes } ) {
 						}
 						help={ __(
 							'Reads installed theme.json & WP Font Library fonts with zero external requests.',
-							'langblock'
+							'glotara-language-switcher'
 						) }
 						__nextHasNoMarginBottom={ true }
 						__next40pxDefaultSize={ true }
 					/>
 
-					<div className="lb-grid-2" style={ { marginTop: '12px' } }>
+					<div className="glt-grid-2" style={ { marginTop: '12px' } }>
 						<TextControl
-							label={ __( 'Font Size', 'langblock' ) }
-							placeholder={ __( 'Inherit (e.g. 15px)', 'langblock' ) }
+							label={ __( 'Font Size', 'glotara-language-switcher' ) }
+							placeholder={ __( 'Inherit (e.g. 15px)', 'glotara-language-switcher' ) }
 							value={ fontSize }
 							onChange={ ( val ) =>
 								setAttributes( { fontSize: val } )
@@ -1558,7 +1558,7 @@ export default function Edit( { attributes, setAttributes } ) {
 							__next40pxDefaultSize={ true }
 						/>
 						<SelectControl
-							label={ __( 'Font Weight', 'langblock' ) }
+							label={ __( 'Font Weight', 'glotara-language-switcher' ) }
 							value={ fontWeight }
 							options={ WEIGHT_OPTIONS }
 							onChange={ ( val ) =>
@@ -1569,21 +1569,21 @@ export default function Edit( { attributes, setAttributes } ) {
 						/>
 					</div>
 
-					<div className="lb-grid-2" style={ { marginTop: '12px' } }>
+					<div className="glt-grid-2" style={ { marginTop: '12px' } }>
 						<SelectControl
-							label={ __( 'Font Style', 'langblock' ) }
+							label={ __( 'Font Style', 'glotara-language-switcher' ) }
 							value={ fontStyle }
 							options={ [
 								{
-									label: __( 'Inherit', 'langblock' ),
+									label: __( 'Inherit', 'glotara-language-switcher' ),
 									value: '',
 								},
 								{
-									label: __( 'Normal', 'langblock' ),
+									label: __( 'Normal', 'glotara-language-switcher' ),
 									value: 'normal',
 								},
 								{
-									label: __( 'Italic', 'langblock' ),
+									label: __( 'Italic', 'glotara-language-switcher' ),
 									value: 'italic',
 								},
 							] }
@@ -1594,27 +1594,27 @@ export default function Edit( { attributes, setAttributes } ) {
 							__next40pxDefaultSize={ true }
 						/>
 						<SelectControl
-							label={ __( 'Letter Case', 'langblock' ) }
+							label={ __( 'Letter Case', 'glotara-language-switcher' ) }
 							value={ textTransform }
 							options={ [
 								{
-									label: __( 'Inherit', 'langblock' ),
+									label: __( 'Inherit', 'glotara-language-switcher' ),
 									value: '',
 								},
 								{
-									label: __( 'None', 'langblock' ),
+									label: __( 'None', 'glotara-language-switcher' ),
 									value: 'none',
 								},
 								{
-									label: __( 'UPPERCASE', 'langblock' ),
+									label: __( 'UPPERCASE', 'glotara-language-switcher' ),
 									value: 'uppercase',
 								},
 								{
-									label: __( 'lowercase', 'langblock' ),
+									label: __( 'lowercase', 'glotara-language-switcher' ),
 									value: 'lowercase',
 								},
 								{
-									label: __( 'Capitalize', 'langblock' ),
+									label: __( 'Capitalize', 'glotara-language-switcher' ),
 									value: 'capitalize',
 								},
 							] }
@@ -1626,9 +1626,9 @@ export default function Edit( { attributes, setAttributes } ) {
 						/>
 					</div>
 
-					<div className="lb-grid-2" style={ { marginTop: '12px' } }>
+					<div className="glt-grid-2" style={ { marginTop: '12px' } }>
 						<TextControl
-							label={ __( 'Line Height', 'langblock' ) }
+							label={ __( 'Line Height', 'glotara-language-switcher' ) }
 							placeholder="1.2"
 							value={ lineHeight }
 							onChange={ ( val ) =>
@@ -1638,7 +1638,7 @@ export default function Edit( { attributes, setAttributes } ) {
 							__next40pxDefaultSize={ true }
 						/>
 						<TextControl
-							label={ __( 'Letter Spacing', 'langblock' ) }
+							label={ __( 'Letter Spacing', 'glotara-language-switcher' ) }
 							placeholder="0px"
 							value={ letterSpacing }
 							onChange={ ( val ) =>
@@ -1651,14 +1651,14 @@ export default function Edit( { attributes, setAttributes } ) {
 
 					{ anyDropdown && (
 						<>
-							<hr className="lb-divider" />
-							<div className="lb-grid-2">
+							<hr className="glt-divider" />
+							<div className="glt-grid-2">
 								<TextControl
 									label={ __(
 										'Dropdown Font Size',
-										'langblock'
+										'glotara-language-switcher'
 									) }
-									placeholder={ __( 'Inherit', 'langblock' ) }
+									placeholder={ __( 'Inherit', 'glotara-language-switcher' ) }
 									value={ dropdownFontSize }
 									onChange={ ( val ) =>
 										setAttributes( {
@@ -1671,7 +1671,7 @@ export default function Edit( { attributes, setAttributes } ) {
 								<SelectControl
 									label={ __(
 										'Dropdown Weight',
-										'langblock'
+										'glotara-language-switcher'
 									) }
 									value={ dropdownFontWeight }
 									options={ WEIGHT_OPTIONS }
@@ -1691,12 +1691,12 @@ export default function Edit( { attributes, setAttributes } ) {
 				<PanelBody
 					title={ __(
 						'Button & Trigger Styling',
-						'langblock'
+						'glotara-language-switcher'
 					) }
 					initialOpen={ true }
 				>
 					<RangeControl
-						label={ __( 'Vertical Padding (px)', 'langblock' ) }
+						label={ __( 'Vertical Padding (px)', 'glotara-language-switcher' ) }
 						value={ btnPaddingY }
 						min={ 0 }
 						max={ 32 }
@@ -1710,7 +1710,7 @@ export default function Edit( { attributes, setAttributes } ) {
 						<RangeControl
 							label={ __(
 								'Horizontal Padding (px)',
-								'langblock'
+								'glotara-language-switcher'
 							) }
 							value={ btnPaddingX }
 							min={ 0 }
@@ -1724,7 +1724,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					</div>
 					<div style={ { marginTop: '12px' } }>
 						<RangeControl
-							label={ __( 'Border Width (px)', 'langblock' ) }
+							label={ __( 'Border Width (px)', 'glotara-language-switcher' ) }
 							value={ btnBorderWidth }
 							min={ 0 }
 							max={ 6 }
@@ -1737,7 +1737,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					</div>
 					<div style={ { marginTop: '12px' } }>
 						<RangeControl
-							label={ __( 'Border Radius (px)', 'langblock' ) }
+							label={ __( 'Border Radius (px)', 'glotara-language-switcher' ) }
 							value={ btnBorderRadius }
 							min={ 0 }
 							max={ 50 }
@@ -1750,23 +1750,23 @@ export default function Edit( { attributes, setAttributes } ) {
 					</div>
 					<div style={ { marginTop: '12px' } }>
 						<SelectControl
-							label={ __( 'Button Shadow', 'langblock' ) }
+							label={ __( 'Button Shadow', 'glotara-language-switcher' ) }
 							value={ btnShadow }
 							options={ [
 								{
-									label: __( 'None', 'langblock' ),
+									label: __( 'None', 'glotara-language-switcher' ),
 									value: 'none',
 								},
 								{
-									label: __( 'Subtle (SM)', 'langblock' ),
+									label: __( 'Subtle (SM)', 'glotara-language-switcher' ),
 									value: 'sm',
 								},
 								{
-									label: __( 'Medium (MD)', 'langblock' ),
+									label: __( 'Medium (MD)', 'glotara-language-switcher' ),
 									value: 'md',
 								},
 								{
-									label: __( 'Large (LG)', 'langblock' ),
+									label: __( 'Large (LG)', 'glotara-language-switcher' ),
 									value: 'lg',
 								},
 							] }
@@ -1781,41 +1781,41 @@ export default function Edit( { attributes, setAttributes } ) {
 					<StateTabs
 						value={ btnStateTab }
 						onChange={ setBtnStateTab }
-						ariaLabel={ __( 'Button color state', 'langblock' ) }
+						ariaLabel={ __( 'Button color state', 'glotara-language-switcher' ) }
 						options={
 							anyInline
 								? [
 										{
-											label: __( 'Normal', 'langblock' ),
+											label: __( 'Normal', 'glotara-language-switcher' ),
 											value: 'normal',
 										},
 										{
-											label: __( 'Hover', 'langblock' ),
+											label: __( 'Hover', 'glotara-language-switcher' ),
 											value: 'hover',
 										},
 										{
-											label: __( 'Active', 'langblock' ),
+											label: __( 'Active', 'glotara-language-switcher' ),
 											value: 'active',
 										},
 								  ]
 								: [
 										{
-											label: __( 'Normal', 'langblock' ),
+											label: __( 'Normal', 'glotara-language-switcher' ),
 											value: 'normal',
 										},
 										{
-											label: __( 'Hover', 'langblock' ),
+											label: __( 'Hover', 'glotara-language-switcher' ),
 											value: 'hover',
 										},
 								  ]
 						}
 					/>
 
-					<div className="lb-color-group">
+					<div className="glt-color-group">
 						{ btnStateTab === 'normal' && (
 							<>
 								<ThemeColorControl
-									label={ __( 'Text Color', 'langblock' ) }
+									label={ __( 'Text Color', 'glotara-language-switcher' ) }
 									value={ btnTextColor }
 									defaultValue=""
 									palettes={ colorPalettes }
@@ -1824,7 +1824,7 @@ export default function Edit( { attributes, setAttributes } ) {
 									}
 								/>
 								<ThemeColorControl
-									label={ __( 'Background', 'langblock' ) }
+									label={ __( 'Background', 'glotara-language-switcher' ) }
 									value={ btnBgColor }
 									defaultValue=""
 									palettes={ colorPalettes }
@@ -1833,7 +1833,7 @@ export default function Edit( { attributes, setAttributes } ) {
 									}
 								/>
 								<ThemeColorControl
-									label={ __( 'Border Color', 'langblock' ) }
+									label={ __( 'Border Color', 'glotara-language-switcher' ) }
 									value={ btnBorderColor }
 									defaultValue=""
 									palettes={ colorPalettes }
@@ -1849,7 +1849,7 @@ export default function Edit( { attributes, setAttributes } ) {
 								<ThemeColorControl
 									label={ __(
 										'Hover Text Color',
-										'langblock'
+										'glotara-language-switcher'
 									) }
 									value={ btnHoverTextColor }
 									defaultValue=""
@@ -1863,7 +1863,7 @@ export default function Edit( { attributes, setAttributes } ) {
 								<ThemeColorControl
 									label={ __(
 										'Hover Background',
-										'langblock'
+										'glotara-language-switcher'
 									) }
 									value={ btnHoverBgColor }
 									defaultValue=""
@@ -1877,7 +1877,7 @@ export default function Edit( { attributes, setAttributes } ) {
 								<ThemeColorControl
 									label={ __(
 										'Hover Border Color',
-										'langblock'
+										'glotara-language-switcher'
 									) }
 									value={ btnHoverBorderColor }
 									defaultValue=""
@@ -1896,7 +1896,7 @@ export default function Edit( { attributes, setAttributes } ) {
 								<ThemeColorControl
 									label={ __(
 										'Active Text (Inline)',
-										'langblock'
+										'glotara-language-switcher'
 									) }
 									value={ inlineActiveTextColor }
 									defaultValue=""
@@ -1910,7 +1910,7 @@ export default function Edit( { attributes, setAttributes } ) {
 								<ThemeColorControl
 									label={ __(
 										'Active Background',
-										'langblock'
+										'glotara-language-switcher'
 									) }
 									value={ inlineActiveBgColor }
 									defaultValue=""
@@ -1924,7 +1924,7 @@ export default function Edit( { attributes, setAttributes } ) {
 								<ThemeColorControl
 									label={ __(
 										'Active Border',
-										'langblock'
+										'glotara-language-switcher'
 									) }
 									value={ inlineActiveBorderColor }
 									defaultValue=""
@@ -1940,7 +1940,7 @@ export default function Edit( { attributes, setAttributes } ) {
 
 						{ anyInline && inlineSeparator !== 'none' && (
 							<ThemeColorControl
-								label={ __( 'Separator Color', 'langblock' ) }
+								label={ __( 'Separator Color', 'glotara-language-switcher' ) }
 								value={ inlineSeparatorColor }
 								defaultValue=""
 								palettes={ colorPalettes }
@@ -1958,14 +1958,14 @@ export default function Edit( { attributes, setAttributes } ) {
 					<PanelBody
 						title={ __(
 							'Dropdown Menu Styling',
-							'langblock'
+							'glotara-language-switcher'
 						) }
 						initialOpen={ false }
 					>
 						<ToggleControl
 							label={ __(
 								'Keep Dropdown Open on Canvas',
-								'langblock'
+								'glotara-language-switcher'
 							) }
 							checked={ previewDropdownOpen }
 							onChange={ setPreviewDropdownOpen }
@@ -1976,7 +1976,7 @@ export default function Edit( { attributes, setAttributes } ) {
 							<RangeControl
 								label={ __(
 									'Box Inner Padding (px)',
-									'langblock'
+									'glotara-language-switcher'
 								) }
 								value={ dropdownPadding }
 								min={ 0 }
@@ -1995,7 +1995,7 @@ export default function Edit( { attributes, setAttributes } ) {
 							<RangeControl
 								label={ __(
 									'Item Vertical Padding (px)',
-									'langblock'
+									'glotara-language-switcher'
 								) }
 								value={ dropdownItemPaddingY }
 								min={ 2 }
@@ -2014,7 +2014,7 @@ export default function Edit( { attributes, setAttributes } ) {
 							<RangeControl
 								label={ __(
 									'Item Horizontal Padding (px)',
-									'langblock'
+									'glotara-language-switcher'
 								) }
 								value={ dropdownItemPaddingX }
 								min={ 4 }
@@ -2033,7 +2033,7 @@ export default function Edit( { attributes, setAttributes } ) {
 							<RangeControl
 								label={ __(
 									'Gap Between Items (px)',
-									'langblock'
+									'glotara-language-switcher'
 								) }
 								value={ dropdownItemGap }
 								min={ 0 }
@@ -2052,7 +2052,7 @@ export default function Edit( { attributes, setAttributes } ) {
 							<RangeControl
 								label={ __(
 									'Box Border Width (px)',
-									'langblock'
+									'glotara-language-switcher'
 								) }
 								value={ dropdownBorderWidth }
 								min={ 0 }
@@ -2071,7 +2071,7 @@ export default function Edit( { attributes, setAttributes } ) {
 							<RangeControl
 								label={ __(
 									'Box Border Radius (px)',
-									'langblock'
+									'glotara-language-switcher'
 								) }
 								value={ dropdownBorderRadius }
 								min={ 0 }
@@ -2090,7 +2090,7 @@ export default function Edit( { attributes, setAttributes } ) {
 							<RangeControl
 								label={ __(
 									'Item Border Radius (px)',
-									'langblock'
+									'glotara-language-switcher'
 								) }
 								value={ dropdownItemRadius }
 								min={ 0 }
@@ -2109,30 +2109,30 @@ export default function Edit( { attributes, setAttributes } ) {
 							<SelectControl
 								label={ __(
 									'Dropdown Box Shadow',
-									'langblock'
+									'glotara-language-switcher'
 								) }
 								value={ dropdownShadow }
 								options={ [
 									{
-										label: __( 'None', 'langblock' ),
+										label: __( 'None', 'glotara-language-switcher' ),
 										value: 'none',
 									},
 									{
-										label: __( 'Subtle (SM)', 'langblock' ),
+										label: __( 'Subtle (SM)', 'glotara-language-switcher' ),
 										value: 'sm',
 									},
 									{
-										label: __( 'Medium (MD)', 'langblock' ),
+										label: __( 'Medium (MD)', 'glotara-language-switcher' ),
 										value: 'md',
 									},
 									{
-										label: __( 'Large (LG)', 'langblock' ),
+										label: __( 'Large (LG)', 'glotara-language-switcher' ),
 										value: 'lg',
 									},
 									{
 										label: __(
 											'Extra Large (XL)',
-											'langblock'
+											'glotara-language-switcher'
 										),
 										value: 'xl',
 									},
@@ -2145,13 +2145,13 @@ export default function Edit( { attributes, setAttributes } ) {
 							/>
 						</div>
 
-						<hr className="lb-divider" />
+						<hr className="glt-divider" />
 
-						<div className="lb-color-group">
+						<div className="glt-color-group">
 							<ThemeColorControl
 								label={ __(
 									'Menu Box Background',
-									'langblock'
+									'glotara-language-switcher'
 								) }
 								value={ dropdownBgColor }
 								defaultValue=""
@@ -2161,7 +2161,7 @@ export default function Edit( { attributes, setAttributes } ) {
 								}
 							/>
 							<ThemeColorControl
-								label={ __( 'Menu Box Border', 'langblock' ) }
+								label={ __( 'Menu Box Border', 'glotara-language-switcher' ) }
 								value={ dropdownBorderColor }
 								defaultValue=""
 								palettes={ colorPalettes }
@@ -2178,30 +2178,30 @@ export default function Edit( { attributes, setAttributes } ) {
 							onChange={ setDdStateTab }
 							ariaLabel={ __(
 								'Dropdown item color state',
-								'langblock'
+								'glotara-language-switcher'
 							) }
 							options={ [
 								{
-									label: __( 'Normal', 'langblock' ),
+									label: __( 'Normal', 'glotara-language-switcher' ),
 									value: 'normal',
 								},
 								{
-									label: __( 'Hover', 'langblock' ),
+									label: __( 'Hover', 'glotara-language-switcher' ),
 									value: 'hover',
 								},
 								{
-									label: __( 'Active', 'langblock' ),
+									label: __( 'Active', 'glotara-language-switcher' ),
 									value: 'active',
 								},
 							] }
 						/>
 
-						<div className="lb-color-group">
+						<div className="glt-color-group">
 							{ ddStateTab === 'normal' && (
 								<ThemeColorControl
 									label={ __(
 										'Item Text Color',
-										'langblock'
+										'glotara-language-switcher'
 									) }
 									value={ dropdownTextColor }
 									defaultValue=""
@@ -2219,7 +2219,7 @@ export default function Edit( { attributes, setAttributes } ) {
 									<ThemeColorControl
 										label={ __(
 											'Hover Text Color',
-											'langblock'
+											'glotara-language-switcher'
 										) }
 										value={ dropdownHoverTextColor }
 										defaultValue=""
@@ -2233,7 +2233,7 @@ export default function Edit( { attributes, setAttributes } ) {
 									<ThemeColorControl
 										label={ __(
 											'Hover Background',
-											'langblock'
+											'glotara-language-switcher'
 										) }
 										value={ dropdownHoverBgColor }
 										defaultValue=""
@@ -2252,7 +2252,7 @@ export default function Edit( { attributes, setAttributes } ) {
 									<ThemeColorControl
 										label={ __(
 											'Active Item Text',
-											'langblock'
+											'glotara-language-switcher'
 										) }
 										value={ dropdownActiveTextColor }
 										defaultValue=""
@@ -2266,7 +2266,7 @@ export default function Edit( { attributes, setAttributes } ) {
 									<ThemeColorControl
 										label={ __(
 											'Active Item Background',
-											'langblock'
+											'glotara-language-switcher'
 										) }
 										value={ dropdownActiveBgColor }
 										defaultValue=""
@@ -2286,15 +2286,15 @@ export default function Edit( { attributes, setAttributes } ) {
 
 			<div { ...blockProps }>
 				{ activeMode === 'dropdown' && currentItem && (
-					<div className="lb-switcher__view lb-switcher__view--editor-active">
+					<div className="glt-switcher__view glt-switcher__view--editor-active">
 						<div
-							className={ `lb-switcher__dropdown${
+							className={ `glt-switcher__dropdown${
 								previewDropdownOpen ? ' is-open' : ''
 							}` }
 						>
 							<button
 								type="button"
-								className="lb-switcher__btn lb-switcher__trigger"
+								className="glt-switcher__btn glt-switcher__trigger"
 								aria-expanded={ previewDropdownOpen }
 								onClick={ () =>
 									setPreviewDropdownOpen( ( prev ) => ! prev )
@@ -2306,7 +2306,7 @@ export default function Edit( { attributes, setAttributes } ) {
 								) }
 								{ showChevron && (
 									<span
-										className="lb-switcher__chevron"
+										className="glt-switcher__chevron"
 										aria-hidden="true"
 									>
 										<svg
@@ -2331,16 +2331,16 @@ export default function Edit( { attributes, setAttributes } ) {
 							{ previewDropdownOpen &&
 								dropdownItems.length > 0 && (
 									<ul
-										className="lb-switcher__menu"
+										className="glt-switcher__menu"
 										role="list"
 									>
 										{ dropdownItems.map( ( ddItem, i ) => (
 											<li
 												key={ i }
-												className="lb-switcher__menu-item"
+												className="glt-switcher__menu-item"
 											>
 												<span
-													className={ `lb-switcher__menu-link${
+													className={ `glt-switcher__menu-link${
 														ddItem.isCurrent
 															? ' is-active'
 															: ''
@@ -2360,16 +2360,16 @@ export default function Edit( { attributes, setAttributes } ) {
 				) }
 
 				{ activeMode === 'button' && (
-					<div className="lb-switcher__view lb-switcher__view--editor-active">
+					<div className="glt-switcher__view glt-switcher__view--editor-active">
 						{ buttonTarget ? (
-							<span className="lb-switcher__btn lb-switcher__single-link">
+							<span className="glt-switcher__btn glt-switcher__single-link">
 								{ renderItemInner( buttonTarget, false ) }
 							</span>
 						) : (
-							<span className="lb-editor-empty-hint">
+							<span className="glt-editor-empty-hint">
 								{ __(
 									'Add a target language or disable "Hide Active Language".',
-									'langblock'
+									'glotara-language-switcher'
 								) }
 							</span>
 						) }
@@ -2377,24 +2377,24 @@ export default function Edit( { attributes, setAttributes } ) {
 				) }
 
 				{ activeMode === 'inline' && (
-					<div className="lb-switcher__view lb-switcher__view--editor-active">
+					<div className="glt-switcher__view glt-switcher__view--editor-active">
 						{ inlineItems.length > 0 ? (
-							<ul className="lb-switcher__inline" role="list">
+							<ul className="glt-switcher__inline" role="list">
 								{ inlineItems.map( ( inItem, idx ) => (
 									<li
 										key={ idx }
-										className="lb-switcher__inline-item-wrap"
+										className="glt-switcher__inline-item-wrap"
 									>
 										{ idx > 0 && sepChar && (
 											<span
-												className="lb-switcher__sep"
+												className="glt-switcher__sep"
 												aria-hidden="true"
 											>
 												{ sepChar }
 											</span>
 										) }
 										<span
-											className={ `lb-switcher__btn lb-switcher__inline-link${
+											className={ `glt-switcher__btn glt-switcher__inline-link${
 												inItem.isCurrent
 													? ' is-active'
 													: ''
@@ -2406,10 +2406,10 @@ export default function Edit( { attributes, setAttributes } ) {
 								) ) }
 							</ul>
 						) : (
-							<span className="lb-editor-empty-hint">
+							<span className="glt-editor-empty-hint">
 								{ __(
 									'No visible languages for Inline List.',
-									'langblock'
+									'glotara-language-switcher'
 								) }
 							</span>
 						) }

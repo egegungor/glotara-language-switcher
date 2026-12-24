@@ -1,11 +1,11 @@
 {
-	"name": "langblock",
+	"name": "glotara-language-switcher",
 	"version": "1.0.0",
-	"description": "LangBlock – FSE-native, fully editable language switcher block for WordPress with dropdown, button & inline list modes, local SVG flags, and optional Polylang sync.",
-	"homepage": "https://github.com/egegungor/langblock",
+	"description": "Glotara – FSE-native, fully editable language switcher block for WordPress with dropdown, button & inline list modes, local SVG flags, and optional Polylang sync.",
+	"homepage": "https://github.com/egegungor/glotara-language-switcher",
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/egegungor/langblock.git"
+		"url": "https://github.com/egegungor/glotara-language-switcher.git"
 	},
 	"author": {
 		"name": "Ege Güngör",
@@ -20,7 +20,7 @@
 		"build": "wp-scripts build --webpack-copy-php",
 		"lint:js": "wp-scripts lint-js",
 		"lint:css": "wp-scripts lint-style",
-		"package": "npm run sync-flags && npm run build && rm -rf dist langblock.zip && mkdir -p dist/langblock && cp langblock.php readme.txt LICENSE dist/langblock/ && cp -R includes assets build dist/langblock/ && (cd dist && zip -rq ../langblock.zip langblock -x '*.DS_Store') && rm -rf dist"
+		"package": "npm run sync-flags && npm run build && rm -rf dist glotara-language-switcher.zip && mkdir -p dist/glotara-language-switcher && cp glotara-language-switcher.php readme.txt LICENSE dist/glotara-language-switcher/ && cp -R includes assets build dist/glotara-language-switcher/ && (cd dist && zip -rq ../glotara-language-switcher.zip glotara-language-switcher -x '*.DS_Store') && rm -rf dist"
 	},
 	"devDependencies": {
 		"@wordpress/scripts": "^30.7.0",

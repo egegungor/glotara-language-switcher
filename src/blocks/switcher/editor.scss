@@ -1,27 +1,27 @@
 @use '../../shared/editor-ui';
 
-.wp-block-langblock-switcher.lb-editor-root {
+.wp-block-glotara-switcher.glt-editor-root {
 	min-height: 28px;
 
-	&.lb-switcher--editor-align-left {
+	&.glt-switcher--editor-align-left {
 		justify-content: flex-start;
 	}
 
-	&.lb-switcher--editor-align-center {
+	&.glt-switcher--editor-align-center {
 		justify-content: center;
 	}
 
-	&.lb-switcher--editor-align-right {
+	&.glt-switcher--editor-align-right {
 		justify-content: flex-end;
 	}
 
-	.lb-switcher__view--editor-active {
+	.glt-switcher__view--editor-active {
 		display: inline-flex;
 		max-width: 100%;
 	}
 }
 
-.lb-editor-empty-hint {
+.glt-editor-empty-hint {
 	display: inline-flex;
 	align-items: center;
 	padding: 6px 10px;
@@ -32,23 +32,23 @@
 	border-radius: 6px;
 }
 
-.lb-editor-notice {
+.glt-editor-notice {
 	margin: 0 0 12px !important;
 }
 
-.lb-grid-2 {
+.glt-grid-2 {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: 8px;
 }
 
-.lb-manual-list {
+.glt-manual-list {
 	display: flex;
 	flex-direction: column;
 	gap: 10px;
 }
 
-.lb-manual-card {
+.glt-manual-card {
 	display: flex;
 	flex-direction: column;
 	gap: 10px;
@@ -109,13 +109,13 @@
 	}
 }
 
-.lb-custom-flag-bar {
+.glt-custom-flag-bar {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
 }
 
-.lb-mini-btn {
+.glt-mini-btn {
 	appearance: none;
 	border: 1px solid #cbd5e1;
 	background: #ffffff;
@@ -144,7 +144,7 @@
 	}
 }
 
-.lb-add-lang-btn {
+.glt-add-lang-btn {
 	width: 100%;
 	justify-content: center;
 }

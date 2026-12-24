@@ -1,43 +1,43 @@
-@mixin lb-responsive-width( $selector ) {
+@mixin glt-responsive-width( $selector ) {
 	#{ $selector } {
 		box-sizing: border-box;
 		min-width: 0;
 
-		&.lb-width-auto {
+		&.glt-width-auto {
 			width: auto;
 			max-width: 100%;
 			flex-shrink: 0;
 		}
 
-		&.lb-width-full {
+		&.glt-width-full {
 			width: 100%;
 			max-width: 100%;
 		}
 
-		&.lb-has-custom-width {
+		&.glt-has-custom-width {
 			margin-inline: auto;
 			max-width: 100%;
 
-			&:not(.lb-editor-root) {
+			&:not(.glt-editor-root) {
 				@media (min-width: 1025px) {
-					width: var(--lb-width-d, 100%);
+					width: var(--glt-width-d, 100%);
 				}
 				@media (min-width: 768px) and (max-width: 1024px) {
-					width: var(--lb-width-t, 100%);
+					width: var(--glt-width-t, 100%);
 				}
 				@media (max-width: 767px) {
-					width: var(--lb-width-m, 100%);
+					width: var(--glt-width-m, 100%);
 				}
 			}
 
-			&.lb-editor-root[data-lb-device="desktop"] {
-				width: var(--lb-width-d, 100%);
+			&.glt-editor-root[data-glt-device="desktop"] {
+				width: var(--glt-width-d, 100%);
 			}
-			&.lb-editor-root[data-lb-device="tablet"] {
-				width: var(--lb-width-t, 100%);
+			&.glt-editor-root[data-glt-device="tablet"] {
+				width: var(--glt-width-t, 100%);
 			}
-			&.lb-editor-root[data-lb-device="mobile"] {
-				width: var(--lb-width-m, 100%);
+			&.glt-editor-root[data-glt-device="mobile"] {
+				width: var(--glt-width-m, 100%);
 			}
 		}
 	}

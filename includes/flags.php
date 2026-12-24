@@ -2,7 +2,7 @@
 /**
  * Local SVG flag resolver, Polylang locale/slug mapper, and accessible flag HTML renderer.
  *
- * @package LangBlock
+ * @package Glotara
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @return string[]
  */
-function langblock_get_supported_flag_codes(): array {
+function glotara_get_supported_flag_codes(): array {
 	return array(
 		'tr', 'us', 'gb', 'de', 'fr', 'es', 'it', 'pt', 'br', 'nl',
 		'be', 'at', 'ch', 'ru', 'ua', 'pl', 'cz', 'sk', 'hu', 'ro',
@@ -32,7 +32,7 @@ function langblock_get_supported_flag_codes(): array {
  * @param mixed $raw_code Raw flag code.
  * @return string Validated 2-letter code or empty string.
  */
-function langblock_sanitize_flag_code( $raw_code ): string {
+function glotara_sanitize_flag_code( $raw_code ): string {
 	if ( ! is_string( $raw_code ) ) {
 		return '';
 	}
@@ -52,11 +52,11 @@ function langblock_sanitize_flag_code( $raw_code ): string {
 		$code = $aliases[ $code ];
 	}
 
-	if ( ! in_array( $code, langblock_get_supported_flag_codes(), true ) ) {
+	if ( ! in_array( $code, glotara_get_supported_flag_codes(), true ) ) {
 		return '';
 	}
 
-	if ( ! file_exists( LANGBLOCK_PATH . 'assets/flags/4x3/' . $code . '.svg' ) ) {
+	if ( ! file_exists( GLOTARA_PATH . 'assets/flags/4x3/' . $code . '.svg' ) ) {
 		return '';
 	}
 
@@ -69,7 +69,7 @@ function langblock_sanitize_flag_code( $raw_code ): string {
  * @param mixed $raw_overrides Raw comma/space-separated override pairs.
  * @return array<string, string>
  */
-function langblock_parse_flag_overrides( $raw_overrides ): array {
+function glotara_parse_flag_overrides( $raw_overrides ): array {
 	if ( ! is_string( $raw_overrides ) || '' === trim( $raw_overrides ) ) {
 		return array();
 	}
@@ -86,7 +86,7 @@ function langblock_parse_flag_overrides( $raw_overrides ): array {
 			continue;
 		}
 		$lang_key  = sanitize_key( trim( $parts[0] ) );
-		$flag_code = langblock_sanitize_flag_code( $parts[1] );
+		$flag_code = glotara_sanitize_flag_code( $parts[1] );
 		if ( '' !== $lang_key && '' !== $flag_code ) {
 			$map[ $lang_key ] = $flag_code;
 		}
@@ -105,7 +105,7 @@ function langblock_parse_flag_overrides( $raw_overrides ): array {
  * @param array<string,string> $overrides    Explicit slug => flag_code overrides.
  * @return string
  */
-function langblock_resolve_flag_code(
+function glotara_resolve_flag_code(
 	string $slug,
 	string $locale = '',
 	string $pll_flag = '',
@@ -122,7 +122,7 @@ function langblock_resolve_flag_code(
 	// 2. Dedicated English flag preference ('us' or 'gb').
 	$is_english = ( 'en' === $clean_slug || 0 === strpos( strtolower( $locale ), 'en_' ) );
 	if ( $is_english && in_array( $english_flag, array( 'us', 'gb' ), true ) ) {
-		$en_code = langblock_sanitize_flag_code( $english_flag );
+		$en_code = glotara_sanitize_flag_code( $english_flag );
 		if ( '' !== $en_code ) {
 			return $en_code;
 		}
@@ -130,7 +130,7 @@ function langblock_resolve_flag_code(
 
 	// 3. Polylang's configured flag_code (if it maps to our local SVG bundle).
 	if ( '' !== $pll_flag ) {
-		$from_pll = langblock_sanitize_flag_code( $pll_flag );
+		$from_pll = glotara_sanitize_flag_code( $pll_flag );
 		if ( '' !== $from_pll ) {
 			return $from_pll;
 		}
@@ -138,7 +138,7 @@ function langblock_resolve_flag_code(
 
 	// 4. Locale region part (e.g. 'en_US' -> 'us', 'pt_BR' -> 'br', 'de_AT' -> 'at').
 	if ( '' !== $locale && preg_match( '/^[a-z]{2,3}[_-]([A-Za-z]{2})\b/', $locale, $matches ) ) {
-		$region_code = langblock_sanitize_flag_code( $matches[1] );
+		$region_code = glotara_sanitize_flag_code( $matches[1] );
 		if ( '' !== $region_code ) {
 			return $region_code;
 		}
@@ -201,10 +201,10 @@ function langblock_resolve_flag_code(
 	);
 
 	if ( isset( $slug_map[ $clean_slug ] ) ) {
-		return langblock_sanitize_flag_code( $slug_map[ $clean_slug ] );
+		return glotara_sanitize_flag_code( $slug_map[ $clean_slug ] );
 	}
 
-	return langblock_sanitize_flag_code( $clean_slug );
+	return glotara_sanitize_flag_code( $clean_slug );
 }
 
 /**
@@ -214,8 +214,8 @@ function langblock_resolve_flag_code(
  * @param string $shape     Flag shape ('rect', 'rounded', 'circle', 'square').
  * @return string
  */
-function langblock_get_flag_svg_url( string $flag_code, string $shape = 'rect' ): string {
-	$clean_code = langblock_sanitize_flag_code( $flag_code );
+function glotara_get_flag_svg_url( string $flag_code, string $shape = 'rect' ): string {
+	$clean_code = glotara_sanitize_flag_code( $flag_code );
 	if ( '' === $clean_code ) {
 		return '';
 	}
@@ -223,11 +223,11 @@ function langblock_get_flag_svg_url( string $flag_code, string $shape = 'rect' )
 	$ratio    = in_array( $shape, array( 'circle', 'square' ), true ) ? '1x1' : '4x3';
 	$rel_path = 'assets/flags/' . $ratio . '/' . $clean_code . '.svg';
 
-	if ( ! file_exists( LANGBLOCK_PATH . $rel_path ) ) {
+	if ( ! file_exists( GLOTARA_PATH . $rel_path ) ) {
 		$rel_path = 'assets/flags/4x3/' . $clean_code . '.svg';
 	}
 
-	return LANGBLOCK_URL . $rel_path;
+	return GLOTARA_URL . $rel_path;
 }
 
 /**
@@ -238,7 +238,7 @@ function langblock_get_flag_svg_url( string $flag_code, string $shape = 'rect' )
  * @param int                  $flag_size  Flag width in pixels.
  * @return string
  */
-function langblock_render_flag_html( array $item, string $flag_shape = 'rect', int $flag_size = 20 ): string {
+function glotara_render_flag_html( array $item, string $flag_shape = 'rect', int $flag_size = 20 ): string {
 	$is_square = in_array( $flag_shape, array( 'circle', 'square' ), true );
 	$width     = max( 12, min( 48, $flag_size ) );
 	$height    = $is_square ? $width : (int) round( $width * 0.75 );
@@ -251,26 +251,26 @@ function langblock_render_flag_html( array $item, string $flag_shape = 'rect', i
 				'thumbnail',
 				false,
 				array(
-					'class'    => 'lb-switcher__flag-img',
+					'class'    => 'glt-switcher__flag-img',
 					'alt'      => '',
 					'decoding' => 'async',
 				)
 			);
 			if ( '' !== $img_html ) {
-				return '<span class="lb-switcher__flag" aria-hidden="true">' . $img_html . '</span>';
+				return '<span class="glt-switcher__flag" aria-hidden="true">' . $img_html . '</span>';
 			}
 		}
 	}
 
 	$flag_code = isset( $item['flagCode'] ) && is_string( $item['flagCode'] ) ? $item['flagCode'] : '';
-	$svg_url   = langblock_get_flag_svg_url( $flag_code, $flag_shape );
+	$svg_url   = glotara_get_flag_svg_url( $flag_code, $flag_shape );
 
 	if ( '' === $svg_url ) {
 		return '';
 	}
 
 	return sprintf(
-		'<span class="lb-switcher__flag" aria-hidden="true"><img src="%1$s" alt="" class="lb-switcher__flag-img" width="%2$d" height="%3$d" decoding="async" /></span>',
+		'<span class="glt-switcher__flag" aria-hidden="true"><img src="%1$s" alt="" class="glt-switcher__flag-img" width="%2$d" height="%3$d" decoding="async" /></span>',
 		esc_url( $svg_url ),
 		$width,
 		$height

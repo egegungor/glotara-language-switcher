@@ -1,4 +1,4 @@
-export const LANGBLOCK_ICONS = {
+export const GLOTARA_ICONS = {
 	switcher: (
 		<svg
 			viewBox="0 0 24 24"

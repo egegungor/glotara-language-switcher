@@ -2,7 +2,7 @@
 /**
  * Optional Polylang integration bridge (Frontend dynamic URLs + Block Editor REST context).
  *
- * @package LangBlock
+ * @package Glotara
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @return bool
  */
-function langblock_is_polylang_active(): bool {
+function glotara_is_polylang_active(): bool {
 	return function_exists( 'pll_the_languages' ) || function_exists( 'PLL' ) || defined( 'POLYLANG_VERSION' );
 }
 
@@ -24,16 +24,16 @@ function langblock_is_polylang_active(): bool {
  * @param array<string, mixed> $attributes Block attributes.
  * @return array<int, array<string, mixed>>
  */
-function langblock_get_polylang_items( array $attributes ): array {
-	if ( ! langblock_is_polylang_active() ) {
+function glotara_get_polylang_items( array $attributes ): array {
+	if ( ! glotara_is_polylang_active() ) {
 		return array();
 	}
 
 	$hide_untranslated = ! empty( $attributes['pllHideUntranslated'] );
 	$force_home        = ! empty( $attributes['pllForceHome'] );
 	$hide_empty        = ! empty( $attributes['pllHideEmpty'] );
-	$english_flag      = langblock_sanitize_enum( $attributes['englishFlag'] ?? 'auto', array( 'auto', 'us', 'gb' ), 'auto' );
-	$overrides         = langblock_parse_flag_overrides( $attributes['flagOverrides'] ?? '' );
+	$english_flag      = glotara_sanitize_enum( $attributes['englishFlag'] ?? 'auto', array( 'auto', 'us', 'gb' ), 'auto' );
+	$overrides         = glotara_parse_flag_overrides( $attributes['flagOverrides'] ?? '' );
 
 	$items = array();
 
@@ -83,7 +83,7 @@ function langblock_get_polylang_items( array $attributes ): array {
 					'label'        => $name,
 					'url'          => $clean_url,
 					'hreflang'     => '' !== $locale ? str_replace( '_', '-', strtolower( $locale ) ) : $slug,
-					'flagCode'     => langblock_resolve_flag_code( $slug, $locale, $pll_flag, $english_flag, $overrides ),
+					'flagCode'     => glotara_resolve_flag_code( $slug, $locale, $pll_flag, $english_flag, $overrides ),
 					'customFlagId' => 0,
 					'isCurrent'    => ! empty( $lang['current_lang'] ),
 					'openInNewTab' => false,
@@ -116,7 +116,7 @@ function langblock_get_polylang_items( array $attributes ): array {
 					'label'        => $name,
 					'url'          => esc_url_raw( $home_link ),
 					'hreflang'     => '' !== $locale ? str_replace( '_', '-', strtolower( $locale ) ) : $slug,
-					'flagCode'     => langblock_resolve_flag_code( $slug, $locale, $pll_flag, $english_flag, $overrides ),
+					'flagCode'     => glotara_resolve_flag_code( $slug, $locale, $pll_flag, $english_flag, $overrides ),
 					'customFlagId' => 0,
 					'isCurrent'    => $is_current,
 					'openInNewTab' => false,
@@ -129,11 +129,11 @@ function langblock_get_polylang_items( array $attributes ): array {
 }
 
 /**
- * Permission callback for LangBlock editor REST context endpoint.
+ * Permission callback for Glotara editor REST context endpoint.
  *
  * @return bool
  */
-function langblock_rest_can_edit(): bool {
+function glotara_rest_can_edit(): bool {
 	return current_user_can( 'edit_posts' );
 }
 
@@ -142,31 +142,31 @@ function langblock_rest_can_edit(): bool {
  *
  * @return WP_REST_Response
  */
-function langblock_rest_get_editor_context(): WP_REST_Response {
-	$pll_active = langblock_is_polylang_active();
-	$languages  = $pll_active ? langblock_get_polylang_items( array() ) : array();
+function glotara_rest_get_editor_context(): WP_REST_Response {
+	$pll_active = glotara_is_polylang_active();
+	$languages  = $pll_active ? glotara_get_polylang_items( array() ) : array();
 
 	return rest_ensure_response(
 		array(
 			'polylangActive' => $pll_active,
-			'flagsBaseUrl'   => LANGBLOCK_URL . 'assets/flags/',
+			'flagsBaseUrl'   => GLOTARA_URL . 'assets/flags/',
 			'languages'      => $languages,
 		)
 	);
 }
 
 /**
- * Registers the editor REST route `/langblock/v1/context`.
+ * Registers the editor REST route `/glotara/v1/context`.
  */
-function langblock_register_rest_routes(): void {
+function glotara_register_rest_routes(): void {
 	register_rest_route(
-		'langblock/v1',
+		'glotara/v1',
 		'/context',
 		array(
 			'methods'             => WP_REST_Server::READABLE,
-			'callback'            => 'langblock_rest_get_editor_context',
-			'permission_callback' => 'langblock_rest_can_edit',
+			'callback'            => 'glotara_rest_get_editor_context',
+			'permission_callback' => 'glotara_rest_can_edit',
 		)
 	);
 }
-add_action( 'rest_api_init', 'langblock_register_rest_routes' );
+add_action( 'rest_api_init', 'glotara_register_rest_routes' );

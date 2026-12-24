@@ -2,7 +2,7 @@
 /**
  * Shared server-side sanitization, CSS token validation, and responsive width helpers.
  *
- * @package LangBlock
+ * @package Glotara
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @param int   $max     Maximum allowed integer.
  * @return int
  */
-function langblock_clamp_int( $value, int $default, int $min, int $max ): int {
+function glotara_clamp_int( $value, int $default, int $min, int $max ): int {
 	if ( null === $value || '' === $value || ! is_numeric( $value ) ) {
 		return $default;
 	}
@@ -39,7 +39,7 @@ function langblock_clamp_int( $value, int $default, int $min, int $max ): int {
  * @param int   $max   Maximum allowed integer.
  * @return int|null
  */
-function langblock_clamp_optional_int( $value, int $min, int $max ): ?int {
+function glotara_clamp_optional_int( $value, int $min, int $max ): ?int {
 	if ( null === $value || '' === $value || ! is_numeric( $value ) ) {
 		return null;
 	}
@@ -62,7 +62,7 @@ function langblock_clamp_optional_int( $value, int $min, int $max ): ?int {
  * @param int   $decimals Maximum decimal precision.
  * @return string
  */
-function langblock_format_float( $value, float $default, float $min, float $max, int $decimals = 2 ): string {
+function glotara_format_float( $value, float $default, float $min, float $max, int $decimals = 2 ): string {
 	$float_value = is_numeric( $value ) ? floatval( $value ) : $default;
 	$clamped     = max( $min, min( $max, $float_value ) );
 	$formatted   = number_format( $clamped, $decimals, '.', '' );
@@ -82,7 +82,7 @@ function langblock_format_float( $value, float $default, float $min, float $max,
  * @param string   $default Fallback value.
  * @return string
  */
-function langblock_sanitize_enum( $value, array $allowed, string $default = '' ): string {
+function glotara_sanitize_enum( $value, array $allowed, string $default = '' ): string {
 	if ( ! is_string( $value ) ) {
 		return $default;
 	}
@@ -100,7 +100,7 @@ function langblock_sanitize_enum( $value, array $allowed, string $default = '' )
  * @param string $fallback Fallback value when invalid or empty.
  * @return string
  */
-function langblock_sanitize_css_color( $color, string $fallback = '' ): string {
+function glotara_sanitize_css_color( $color, string $fallback = '' ): string {
 	if ( ! is_string( $color ) ) {
 		return $fallback;
 	}
@@ -140,7 +140,7 @@ function langblock_sanitize_css_color( $color, string $fallback = '' ): string {
 	if ( preg_match( '/^var\(\s*(--[a-zA-Z0-9_-]+)(?:\s*,\s*(.+))?\s*\)$/', $color, $matches ) ) {
 		$property_name = $matches[1];
 		if ( isset( $matches[2] ) && '' !== trim( $matches[2] ) ) {
-			$validated_fallback = langblock_sanitize_css_color( trim( $matches[2] ), '' );
+			$validated_fallback = glotara_sanitize_css_color( trim( $matches[2] ), '' );
 			if ( '' === $validated_fallback ) {
 				return $fallback;
 			}
@@ -158,7 +158,7 @@ function langblock_sanitize_css_color( $color, string $fallback = '' ): string {
  * @param mixed $value Raw font-family value.
  * @return string
  */
-function langblock_sanitize_font_family( $value ): string {
+function glotara_sanitize_font_family( $value ): string {
 	if ( ! is_string( $value ) ) {
 		return '';
 	}
@@ -192,9 +192,9 @@ function langblock_sanitize_font_family( $value ): string {
  * @param mixed $value Raw font-size value.
  * @return string
  */
-function langblock_sanitize_font_size( $value ): string {
+function glotara_sanitize_font_size( $value ): string {
 	if ( is_int( $value ) || is_float( $value ) ) {
-		return $value > 0 ? langblock_format_float( $value, 15, 1, 200, 2 ) . 'px' : '';
+		return $value > 0 ? glotara_format_float( $value, 15, 1, 200, 2 ) . 'px' : '';
 	}
 
 	if ( ! is_string( $value ) ) {
@@ -227,7 +227,7 @@ function langblock_sanitize_font_size( $value ): string {
  * @param mixed $value Raw line-height value.
  * @return string
  */
-function langblock_sanitize_line_height( $value ): string {
+function glotara_sanitize_line_height( $value ): string {
 	if ( ! is_string( $value ) && ! is_numeric( $value ) ) {
 		return '';
 	}
@@ -254,7 +254,7 @@ function langblock_sanitize_line_height( $value ): string {
  * @param mixed $value Raw letter-spacing value.
  * @return string
  */
-function langblock_sanitize_letter_spacing( $value ): string {
+function glotara_sanitize_letter_spacing( $value ): string {
 	if ( ! is_string( $value ) && ! is_numeric( $value ) ) {
 		return '';
 	}
@@ -289,8 +289,8 @@ function langblock_sanitize_letter_spacing( $value ): string {
  * @param int                  $min        Minimum percentage allowed.
  * @return array{mode: string, has_custom: bool, class: string, vars: array<string, string>}
  */
-function langblock_build_width_context( array $attributes, int $min = 10 ): array {
-	$mode = langblock_sanitize_enum(
+function glotara_build_width_context( array $attributes, int $min = 10 ): array {
+	$mode = glotara_sanitize_enum(
 		$attributes['widthMode'] ?? 'auto',
 		array( 'auto', 'full', 'custom' ),
 		'auto'
@@ -300,7 +300,7 @@ function langblock_build_width_context( array $attributes, int $min = 10 ): arra
 		return array(
 			'mode'       => 'auto',
 			'has_custom' => false,
-			'class'      => 'lb-width-auto',
+			'class'      => 'glt-width-auto',
 			'vars'       => array(),
 		);
 	}
@@ -309,23 +309,23 @@ function langblock_build_width_context( array $attributes, int $min = 10 ): arra
 		return array(
 			'mode'       => 'full',
 			'has_custom' => false,
-			'class'      => 'lb-width-full',
+			'class'      => 'glt-width-full',
 			'vars'       => array(),
 		);
 	}
 
-	$w_desktop = langblock_clamp_int( $attributes['widthDesktop'] ?? 100, 100, $min, 100 );
-	$w_tablet  = langblock_clamp_int( $attributes['widthTablet'] ?? 100, 100, $min, 100 );
-	$w_mobile  = langblock_clamp_int( $attributes['widthMobile'] ?? 100, 100, $min, 100 );
+	$w_desktop = glotara_clamp_int( $attributes['widthDesktop'] ?? 100, 100, $min, 100 );
+	$w_tablet  = glotara_clamp_int( $attributes['widthTablet'] ?? 100, 100, $min, 100 );
+	$w_mobile  = glotara_clamp_int( $attributes['widthMobile'] ?? 100, 100, $min, 100 );
 
 	return array(
 		'mode'       => 'custom',
 		'has_custom' => true,
-		'class'      => 'lb-has-custom-width',
+		'class'      => 'glt-has-custom-width',
 		'vars'       => array(
-			'--lb-width-d' => $w_desktop . '%',
-			'--lb-width-t' => $w_tablet . '%',
-			'--lb-width-m' => $w_mobile . '%',
+			'--glt-width-d' => $w_desktop . '%',
+			'--glt-width-t' => $w_tablet . '%',
+			'--glt-width-m' => $w_mobile . '%',
 		),
 	);
 }

@@ -1,5 +1,5 @@
 /**
- * LangBlock — Conditional Accessible Dropdown Controller.
+ * Glotara — Conditional Accessible Dropdown Controller.
  * Loaded strictly on pages where at least one breakpoint uses Dropdown mode.
  */
 ( function () {
@@ -16,23 +16,23 @@
 	}
 
 	function initDropdown( rootEl ) {
-		if ( rootEl.dataset.lbReady === 'true' ) {
+		if ( rootEl.dataset.gltReady === 'true' ) {
 			return;
 		}
 
-		const dropdownEl = rootEl.querySelector( '.lb-switcher__dropdown' );
-		const triggerEl = rootEl.querySelector( '.lb-switcher__trigger' );
-		const menuEl = rootEl.querySelector( '.lb-switcher__menu' );
+		const dropdownEl = rootEl.querySelector( '.glt-switcher__dropdown' );
+		const triggerEl = rootEl.querySelector( '.glt-switcher__trigger' );
+		const menuEl = rootEl.querySelector( '.glt-switcher__menu' );
 
 		if ( ! dropdownEl || ! triggerEl || ! menuEl ) {
 			return;
 		}
 
-		rootEl.dataset.lbReady = 'true';
+		rootEl.dataset.gltReady = 'true';
 
-		const allowHover = rootEl.getAttribute( 'data-lb-dropdown' ) === 'hover';
+		const allowHover = rootEl.getAttribute( 'data-glt-dropdown' ) === 'hover';
 		const menuLinks = Array.from(
-			menuEl.querySelectorAll( 'a.lb-switcher__menu-link' )
+			menuEl.querySelectorAll( 'a.glt-switcher__menu-link' )
 		);
 		let hoverCloseTimer = null;
 
@@ -160,7 +160,7 @@
 
 	function bootAll() {
 		document
-			.querySelectorAll( '.lb-switcher[data-lb-dropdown]' )
+			.querySelectorAll( '.glt-switcher[data-glt-dropdown]' )
 			.forEach( initDropdown );
 
 		document.addEventListener( 'pointerdown', ( event ) => {

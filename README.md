@@ -1,8 +1,8 @@
-# LangBlock – FSE Language Switcher for WordPress
+# Glotara – Language Switcher for WordPress
 
 Lightweight, FSE-native, and fully editable Gutenberg language switcher block for WordPress. Designed to sit cleanly inside core/navigation or any FSE Header / Row container with zero line-wrapping glitches, zero external font/CDN requests, local SVG flags, and optional Polylang synchronization.
 
-* **Repository:** https://github.com/egegungor/langblock
+* **Repository:** https://github.com/egegungor/glotara-language-switcher
 * **Author:** [Ege Güngör](https://github.com/egegungor)
 * **Version:** 1.0.0
 * **License:** GPL-2.0-or-later
@@ -31,4 +31,4 @@ Lightweight, FSE-native, and fully editable Gutenberg language switcher block fo
 
 * Released under the [GPL-2.0-or-later](https://www.gnu.org/licenses/gpl-2.0.html) license.
 * Bundled local SVG flag icons are sourced from [flag-icons](https://github.com/lipis/flag-icons) under the MIT License.
-* LangBlock is an independent project and is not affiliated with or endorsed by Polylang.
+* Glotara – Language Switcher is an independent project and is not affiliated with or endorsed by Polylang.

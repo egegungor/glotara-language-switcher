@@ -74,7 +74,7 @@ export function getLocalFlagUrl( flagCode, flagShape = 'rounded', baseOverride =
 	const base =
 		baseOverride ||
 		( typeof window !== 'undefined' &&
-			window.langblockEditorConfig?.flagsBaseUrl ) ||
+			window.glotaraEditorConfig?.flagsBaseUrl ) ||
 		'';
 	if ( ! base ) {
 		return '';

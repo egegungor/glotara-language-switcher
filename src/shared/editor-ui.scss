@@ -1,4 +1,4 @@
-.lb-responsive-label {
+.glt-responsive-label {
 	display: inline-flex;
 	align-items: center;
 	justify-content: space-between;
@@ -10,7 +10,7 @@
 	}
 }
 
-.lb-device-pills {
+.glt-device-pills {
 	display: inline-flex;
 	align-items: center;
 	gap: 2px;
@@ -19,7 +19,7 @@
 	border-radius: 5px;
 }
 
-.lb-device-pill {
+.glt-device-pill {
 	appearance: none;
 	border: 0;
 	background: transparent;
@@ -45,13 +45,13 @@
 	}
 }
 
-.lb-divider {
+.glt-divider {
 	border: 0;
 	border-top: 1px solid #e2e8f0;
 	margin: 14px 0;
 }
 
-.lb-state-tabs {
+.glt-state-tabs {
 	margin: 12px 0 10px;
 
 	.components-button-group {
@@ -65,14 +65,14 @@
 	}
 }
 
-.lb-color-group {
+.glt-color-group {
 	display: flex;
 	flex-direction: column;
 	gap: 8px;
 	margin-top: 8px;
 }
 
-.lb-color-row {
+.glt-color-row {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -117,7 +117,7 @@
 	}
 }
 
-.lb-color-popover {
+.glt-color-popover {
 	width: 250px;
 	padding: 12px;
 
@@ -137,7 +137,7 @@
 	}
 }
 
-.lb-flag-picker-trigger {
+.glt-flag-picker-trigger {
 	display: flex;
 	align-items: center;
 	gap: 8px;
@@ -182,7 +182,7 @@
 	}
 }
 
-.lb-flag-popover {
+.glt-flag-popover {
 	width: 268px;
 	padding: 10px;
 
@@ -197,7 +197,7 @@
 	}
 }
 
-.lb-flag-option {
+.glt-flag-option {
 	display: flex;
 	flex-direction: column;
 	align-items: center;

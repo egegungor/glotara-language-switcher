@@ -43,4 +43,4 @@ RATIOS.forEach( ( ratio ) => {
 } );
 
 // eslint-disable-next-line no-console
-console.log( `[LangBlock] Synced ${ copiedCount } local SVG flag assets.` );
+console.log( `[Glotara] Synced ${ copiedCount } local SVG flag assets.` );
