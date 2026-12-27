@@ -4,13 +4,17 @@ Tags: language switcher, gutenberg, fse, multilingual, navigation
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 FSE-native, fully editable language switcher block with dropdown, button & inline modes, local SVG flags, and optional Polylang sync.
 
 == Description ==
+
+**IMPORTANT — Discontinued & Moved to Elementary Blocks:** Standalone development of **Glotara – Language Switcher** has ended. Active development continues in **[Elementary Blocks](https://wordpress.org/plugins/elementary-blocks/)** ([GitHub Repository](https://github.com/elementary-agency/elementary-blocks)).
+
+To migrate, install Elementary Blocks, replace the Glotara Language Switcher block in your Header / Navigation with Elementary Language Switcher, and then deactivate and delete this standalone plugin.
 
 **Glotara – Language Switcher** is a lightweight, fully editable language switcher block built natively for WordPress Full Site Editing (FSE) and modern block themes. Insert it directly inside the core **Navigation** block or any **Header / Row / Group** container without fragile shortcodes, line-wrapping glitches, or external font requests.
 
@@ -63,5 +67,14 @@ Never. Typography reads directly from your site's theme.json and WordPress Font 
 
 == Changelog ==
 
+= 1.0.1 =
+* Discontinued standalone plugin: active development has moved to Elementary Blocks (https://wordpress.org/plugins/elementary-blocks/).
+* Added migration guidance and Plugins screen notice directing users to Elementary Blocks (https://github.com/elementary-agency/elementary-blocks).
+
 = 1.0.0 =
 * Initial release featuring Manual Links & Polylang data sources, per-device Dropdown / Single Button / Inline List switching, core/navigation integration, WP Font Library typography, and 62 bundled local SVG flags.
+
+== Upgrade Notice ==
+
+= 1.0.1 =
+Standalone development has ended. Active development continues as Elementary Blocks (https://wordpress.org/plugins/elementary-blocks/).

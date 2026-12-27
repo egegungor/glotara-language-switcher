@@ -2,7 +2,7 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "glotara/switcher",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"title": "Glotara Language Switcher",
 	"category": "widgets",
 	"description": "Fully editable FSE language switcher block with dropdown, single button & inline list modes, WP Font Library typography, local SVG flags, and optional Polylang sync.",

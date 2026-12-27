@@ -1,10 +1,15 @@
+> [!IMPORTANT]
+> **Obsolete — Continued as Elementary Blocks:** Standalone development of **Glotara – Language Switcher** has ended. Active development continues in **[Elementary Blocks](https://wordpress.org/plugins/elementary-blocks/)**.
+> - **WordPress.org:** https://wordpress.org/plugins/elementary-blocks/
+> - **GitHub:** https://github.com/elementary-agency/elementary-blocks (`https://github.com/elementary-agency/elementary-blocks.git`)
+
 # Glotara – Language Switcher for WordPress
 
 Lightweight, FSE-native, and fully editable Gutenberg language switcher block for WordPress. Designed to sit cleanly inside core/navigation or any FSE Header / Row container with zero line-wrapping glitches, zero external font/CDN requests, local SVG flags, and optional Polylang synchronization.
 
 * **Repository:** https://github.com/egegungor/glotara-language-switcher
 * **Author:** [Ege Güngör](https://github.com/egegungor)
-* **Version:** 1.0.0
+* **Version:** 1.0.1
 * **License:** GPL-2.0-or-later
 * **Requires WordPress:** 6.5+ (Tested up to 7.2) | **Requires PHP:** 7.4+
 

@@ -1,6 +1,6 @@
 {
 	"name": "glotara-language-switcher",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"description": "Glotara – FSE-native, fully editable language switcher block for WordPress with dropdown, button & inline list modes, local SVG flags, and optional Polylang sync.",
 	"homepage": "https://github.com/egegungor/glotara-language-switcher",
 	"repository": {
